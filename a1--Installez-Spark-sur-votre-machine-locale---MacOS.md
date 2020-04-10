@@ -123,3 +123,46 @@ Type :help for more information.
  
 scala>
 ```
+
+## Etape Complémentaire - Installation de Python
+
+Afin d'éviter des problèmes d'environnement entre la version d'origine de Python (2.4) installer par MacOs et une installation de Python3.x, il est conseillé de procéder de la manière suivante : <br>
+
+```
+$ brew install pyenv
+🍺  /usr/local/Cellar/pyenv/1.2.10: 634 files, 2.4MB
+```
+Cet outil gérera plusieurs versions de Python et est décrit comme "simple, discret, et suit la tradition Unix des outils à usage unique qui font une chose bien".
+
+Installons maintenant la dernière version de Python (3.7.5 au moment où nous écrivons ces lignes) :
+```
+$ pyenv install 3.7.5
+python-build: use openssl 1.0 from homebrew
+python-build: use readline from homebrew
+Downloading Python-3.7.5.tar.xz...
+-> https://www.python.org/ftp/python/3.7.5/Python-3.7.5.tar.xz
+Installing Python-3.7.5...
+## further output not included ##
+```
+
+Maintenant que Python 3 est installé via pyenv, nous voulons le définir comme notre version globale par défaut pour les environnements pyenv : <br>
+```
+$ pyenv global 3.7.5
+# and verify it worked
+$ pyenv version
+3.7.5 (set by /Users/mbbroberg/.pyenv/version)
+```
+Pour qu'il fonctionne correctement, nous devons ajouter les éléments suivants à notre fichier de configuration (.zshrc pour moi, éventuellement .bash_profile pour vous) :<br>
+`$ echo -e 'if command -v pyenv 1>/dev/null 2>&1; then\n  eval "$(pyenv init -)"\nfi' >> ~/.zshrc`
+
+Nous devons également supprimer les alias que nous avons utilisés dans les sections ci-dessus car ils empêcheraient d'utiliser correctement pyenv. Après les avoir supprimés, nous pouvons confirmer que pyenv gère notre version de Python 3 :
+```
+# I start by resetting the current shell
+$ exec $0
+$ which python
+/Users/mbbroberg/.pyenv/shims/python
+$ python -V
+Python 3.7.5
+$ pip -V
+pip 19.0.3 from /Users/mbbroberg/.pyenv/versions/3.7.5/lib/python3.7/site-packages/pip (python 3.7)
+```
