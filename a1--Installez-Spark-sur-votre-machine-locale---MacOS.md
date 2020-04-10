@@ -126,7 +126,7 @@ scala>
 
 ## Etape Complémentaire - Installation de Python
 
-Afin d'éviter des problèmes d'environnement entre la version d'origine de Python (2.4) installer par MacOs et une installation de Python3.x, il est conseillé de procéder de la manière suivante : <br>
+Afin d'éviter des problèmes d'environnement entre la version d'origine de Python (2.4) installée par MacOs et une installation de Python3.x, il est conseillé de procéder de la manière suivante : <br>
 
 ```
 $ brew install pyenv
