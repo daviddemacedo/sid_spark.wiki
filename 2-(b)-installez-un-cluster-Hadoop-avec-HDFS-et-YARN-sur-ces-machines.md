@@ -109,3 +109,27 @@ Enfin, définissez la variable d'environnement HADOOP_HOME et ajoutez les binair
 ubuntu@master:/opt$ echo "export HADOOP_HOME=/opt/hadoop" >> ~/.bashrc
 ubuntu@master:/opt$ echo "export PATH=\$PATH:\$HADOOP_HOME/bin:\$HADOOP_HOME/sbin" >> ~/.bashrc
 ```
+Maintenant, lorsque vous sourcez votre ~/.bashrc (ou que vous ouvrez un nouveau shell), vous devriez pouvoir vérifier que Hadoop a été installé correctement :
+```
+ubuntu@master:~$ hadoop version
+Hadoop 3.2.1
+Source code repository https://gitbox.apache.org/repos/asf/hadoop.git -r b3cbbb467e22ea829b3808f4b7b01d07e0bf3842
+Compiled by rohithsharmaks on 2019-09-10T15:56Z
+Compiled with protoc 2.5.0
+From source with checksum 776eaf9eee9c0ffc370bcbc1888737
+This command was run using /opt/hadoop/share/hadoop/common/hadoop-common-3.2.1.jar
+```
+Pour que le HDFS fonctionne correctement par la suite, nous devons également définir JAVA_HOME dans le fichier /opt/hadoop/etc/hadoop/hadoop-env.sh. Trouvez la ligne dans ce fichier qui commence par `# export JAVA_HOME=` 
+et l'éditer pour qu'elle corresponde à la variable JAVA_HOME que nous avons définie précédemment : <br>
+`export JAVA_HOME=/home/ubuntu/.sdkman/candidates/java/8.0.242.hs-adpt/`
+
+## Installing Spark
+
+Le dernier logiciel que nous voulons installer est Apache Spark. Nous allons l'installer de la même manière que nous avons installé Hadoop, ci-dessus. Tout d'abord, récupérez le fichier *.tgz le plus récent sur le site web de [Apache Spark](https://spark.apache.org/). J'ai téléchargé la vesion de Spark 3.0.0 (Dec 23 2019) pré-built pour Apache Hadoop 3.2 et plus avec la commande : <br>
+`ubuntu@master:~$ wget http://apache.crihan.fr/dist/spark/spark-3.0.0-preview2/spark-3.0.0-preview2-bin-hadoop3.2.tgz`
+
+Comme pour Hadoop, décompressez l'archive avec tar vers le répertoire /opt/ :<br>
+`ubuntu@master:~$ sudo tar xvf spark-3.0.0-preview2-bin-hadoop3.2.tgz -C /opt/`
+
+
+
