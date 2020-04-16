@@ -30,3 +30,16 @@ ubuntu@master:~$ ping master
 ping: master: Name or service not known
 ```
 
+Cela va nous poser problème lors de la suite de l'installation. Pour résoudre ce problème, il suffit d'éditer le fichier `/etc/hosts` et d'y ajouter les informations suivantes `127.0.1.1 master`.
+```
+ubuntu@master:~$ cat /etc/hosts
+127.0.0.1 localhost
+127.0.1.1 master
+```
+Le ping fonctionnera part la suite : 
+```
+ubuntu@master:~$ ping master
+PING master (127.0.1.1) 56(84) bytes of data.
+64 bytes from master (127.0.1.1): icmp_seq=1 ttl=64 time=0.031 ms
+64 bytes from master (127.0.1.1): icmp_seq=2 ttl=64 time=0.050 ms
+```
