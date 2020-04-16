@@ -131,5 +131,32 @@ Le dernier logiciel que nous voulons installer est Apache Spark. Nous allons l'i
 Comme pour Hadoop, décompressez l'archive avec tar vers le répertoire /opt/ :<br>
 `ubuntu@master:~$ sudo tar xvf spark-3.0.0-preview2-bin-hadoop3.2.tgz -C /opt/`
 
+Supprimez le fichier d'archive et déplacez-vous dans le répertoire /opt/ : <br>
+`ubuntu@master:~$ rm spark-3.0.0-preview2-bin-hadoop3.2.tgz && cd /opt/`
+
+Renommez le répertoire Spark et modifiez ses autorisations afin qu'il vous appartienne: <br>
+`ubuntu@master:/opt$ sudo mv spark-3.0.0-preview2-bin-hadoop3.2/ spark && sudo chown ubuntu: -R spark`
+
+Enfin, définissez la variable d'environnement SPARK_HOME et ajoutez les binaires Spark à votre PATH en faisant echo des lignes suivantes et en les concaténant à votre fichier ~/.bashrc :
+```
+ubuntu@master:/opt$ echo "export SPARK_HOME=/opt/spark" >> ~/.bashrc
+ubuntu@master:/opt$ echo "export PATH=\$PATH:\$SPARK_HOME/bin" >> ~/.bashrc
+```
+Maintenant, lorsque vous sourcez votre ~/.bashrc (ou ouvrez un nouveau shell), vous devriez pouvoir vérifier que Spark a été installé correctement :
+```
+ubuntu@master:~$ spark-shell --version
+...
+Welcome to
+      ____              __
+     / __/__  ___ _____/ /__
+    _\ \/ _ \/ _ `/ __/  '_/
+   /___/ .__/\_,_/_/ /_/\_\   version 3.0.0-preview2
+      /_/
+                        
+Using Scala version 2.12.10, OpenJDK 64-Bit Server VM, 1.8.0_242
+Branch HEAD
+```
+
+
 
 
