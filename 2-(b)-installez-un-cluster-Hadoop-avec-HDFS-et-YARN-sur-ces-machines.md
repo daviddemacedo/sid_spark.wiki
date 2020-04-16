@@ -43,3 +43,69 @@ PING master (127.0.1.1) 56(84) bytes of data.
 64 bytes from master (127.0.1.1): icmp_seq=1 ttl=64 time=0.031 ms
 64 bytes from master (127.0.1.1): icmp_seq=2 ttl=64 time=0.050 ms
 ```
+
+Nous allons maintenant utiliser SDKMAN pour installer Java. Vous pouvez lister toutes les versions disponibles de JAVA via :
+```
+ubuntu@master:~$ sdk list java
+================================================================================
+Available Java Versions
+================================================================================
+ Vendor        | Use | Version      | Dist    | Status     | Identifier
+--------------------------------------------------------------------------------
+ AdoptOpenJDK  |     | 14.0.0.j9    | adpt    |            | 14.0.0.j9-adpt      
+               |     | 14.0.0.hs    | adpt    |            | 14.0.0.hs-adpt      
+               |     | 13.0.2.j9    | adpt    |            | 13.0.2.j9-adpt      
+               |     | 13.0.2.hs    | adpt    |            | 13.0.2.hs-adpt      
+               |     | 12.0.2.j9    | adpt    |            | 12.0.2.j9-adpt      
+               |     | 12.0.2.hs    | adpt    |            | 12.0.2.hs-adpt      
+               |     | 11.0.6.j9    | adpt    |            | 11.0.6.j9-adpt      
+               |     | 11.0.6.hs    | adpt    |            | 11.0.6.hs-adpt      
+               |     | 8.0.242.j9   | adpt    |            | 8.0.242.j9-adpt     
+               |     | 8.0.242.hs   | adpt    |            | 8.0.242.hs-adpt     
+ Amazon        |     | 11.0.7       | amzn    |            | 11.0.7-amzn         
+....
+```
+
+Nous allons installer la version de java 8.0.242.hs de AdoptOpenJDK via la commande suivante :<br> 
+`ubuntu@master:~$ sdk install java 8.0.242.hs-adpt`
+
+A la fin de l'installation, nous pouvons vérifier la version de java installer : 
+```
+ubuntu@master:~$ java -version
+openjdk version "1.8.0_242"
+OpenJDK Runtime Environment (AdoptOpenJDK)(build 1.8.0_242-b08)
+OpenJDK 64-Bit Server VM (AdoptOpenJDK)(build 25.242-b08, mixed mode)
+```
+
+L'avantage avec sdkman, c'est qu'il est possible simplement d'installer plusieurs version de java. Il suffit ensuite d'indiquer la version de java à utiliser : 
+`sdk use java 13.0.1.hs-adpt`
+Pour ce tp, nous resterons sur la version de java 8. 
+
+Nous devons également définir explicitement la variable d'environnement JAVA_HOME en l'ajoutant au fichier ~/.bashrc : <br>
+`echo "export JAVA_HOME=\$(readlink -f \$(which java) | sed 's:bin/java::')" >> ~/.bashrc`
+
+echo JAVA_HOME devrait maintenant nous donner le chemin vers le répertoire SDKMAN:
+```
+ubuntu@master:~$ echo $JAVA_HOME
+/home/ubuntu/.sdkman/candidates/java/8.0.242.hs-adpt/
+```
+
+## Installing Hadoop 
+
+Une fois Java installé, l'étape suivante consiste à installer Hadoop. Vous pouvez [obtenir la version la plus récente de Hadoop sur le site web d'Apache](https://hadoop.apache.org/releases.html). Au moment où nous écrivons ces lignes, cette version est Hadoop 3.2.1 (sortie le 22 septembre 2019). Nous allons télécharger cette version via wget : <br>
+`ubuntu@master:~$ wget https://mirrors.ircam.fr/pub/apache/hadoop/common/hadoop-3.2.1/hadoop-3.2.1.tar.gz`
+Décompressez l'archive avec tar vers le répertoire /opt/ : <br>
+`sudo tar -xvf hadoop-3.2.1.tar.gz -C /opt/`
+Supprimez le fichier d'archive et déplacez-vous dans le répertoire /opt/ :
+```
+ubuntu@master:~$ rm hadoop-3.2.1.tar.gz && cd /opt
+ubuntu@master:/opt$ 
+```
+Renommez le répertoire Hadoop et modifiez ses autorisations afin qu'il vous appartienne : <br>
+`ubuntu@master:/opt$ sudo mv hadoop-3.2.1 hadoop && sudo chown ubuntu: -R hadoop`
+
+Enfin, définissez la variable d'environnement HADOOP_HOME et ajoutez les binaires Hadoop à votre PATH en faisant echo des lignes suivantes et en les concaténant à votre fichier ~/.bashrc :
+```
+ubuntu@master:/opt$ echo "export HADOOP_HOME=/opt/hadoop" >> ~/.bashrc
+ubuntu@master:/opt$ echo "export PATH=\$PATH:\$HADOOP_HOME/bin:\$HADOOP_HOME/sbin" >> ~/.bashrc
+```
