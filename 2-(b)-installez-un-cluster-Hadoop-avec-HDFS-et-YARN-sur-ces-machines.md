@@ -20,6 +20,9 @@ Hadoop fonctionne sans problème avec Java 8, mais peut rencontrer des bogues av
 On peut maintenant installer sdkman :<br>
 `curl -s "https://get.sdkman.io" | bash`
 
+A la fin de l'installation, il faut penser à "sourcer" le bash ou bien fermer le terminal et le réouvrir de nouveau afin que les variables d'environnements soient prises en compte: <br>
+`source ~/.bashrc` 
+
 Lors de l'installation de ces différents programmes, le message suivant est apparu : 
 ```
 sudo: unable to resolve host master
