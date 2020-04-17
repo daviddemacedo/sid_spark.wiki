@@ -87,7 +87,7 @@ Pour ce tp, nous resterons sur la version de java 8.
 Nous devons également définir explicitement la variable d'environnement JAVA_HOME en l'ajoutant au fichier ~/.bashrc : <br>
 `echo "export JAVA_HOME=\$(readlink -f \$(which java) | sed 's:bin/java::')" >> ~/.bashrc`
 
-echo JAVA_HOME devrait maintenant nous donner le chemin vers le répertoire SDKMAN:
+echo JAVA_HOME devrait maintenant nous donner le chemin vers le répertoire SDKMAN (penser à ce sourcer de nouveau):
 ```
 ubuntu@master:~$ echo $JAVA_HOME
 /home/ubuntu/.sdkman/candidates/java/8.0.242.hs-adpt/
@@ -97,8 +97,10 @@ ubuntu@master:~$ echo $JAVA_HOME
 
 Une fois Java installé, l'étape suivante consiste à installer Hadoop. Vous pouvez [obtenir la version la plus récente de Hadoop sur le site web d'Apache](https://hadoop.apache.org/releases.html). Au moment où nous écrivons ces lignes, cette version est Hadoop 3.2.1 (sortie le 22 septembre 2019). Nous allons télécharger cette version via wget : <br>
 `ubuntu@master:~$ wget https://mirrors.ircam.fr/pub/apache/hadoop/common/hadoop-3.2.1/hadoop-3.2.1.tar.gz`
+
 Décompressez l'archive avec tar vers le répertoire /opt/ : <br>
 `sudo tar -xvf hadoop-3.2.1.tar.gz -C /opt/`
+
 Supprimez le fichier d'archive et déplacez-vous dans le répertoire /opt/ :
 ```
 ubuntu@master:~$ rm hadoop-3.2.1.tar.gz && cd /opt
