@@ -290,6 +290,8 @@ start-dfs.sh && start-yarn.sh
 ```
 Nous pouvons tester le cluster en mettant des fichiers dans le HDFS à partir de n'importe quel instances (en utilisant `hadoop fs -put`) et en nous assurant qu'ils apparaissent sur d'autres instances (en utilisant `hadoop fs -ls`). Vous pouvez également vérifier que le cluster est opérationnel en ouvrant un navigateur web et en naviguant sur http://master:9870. Cette interface web vous donne accès à un explorateur de fichiers ainsi qu'à des informations sur la santé du cluster.
 
+![hadoop img web](https://github.com/daviddemacedo/sid_spark/blob/master/hadoop.png)
+
 
 
 
