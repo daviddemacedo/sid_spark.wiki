@@ -56,32 +56,7 @@ On peut maintenant installer sdkman :<br>
 `curl -s "https://get.sdkman.io" | bash`
 
 A la fin de l'installation, il faut penser à "sourcer" le bash ou bien fermer le terminal et le réouvrir de nouveau afin que les variables d'environnements soient prises en compte: <br>
-`source ~/.bashrc` 
-
-Lors de l'installation de ces différents programmes, le message suivant est apparu : 
-```
-sudo: unable to resolve host master
-```
-Notre instance s'appelle master, mais il n'est pas possible de résoudre de nom d'host : 
-```
-ubuntu@master:~$ ping master
-ping: master: Name or service not known
-```
-
-Cela va nous poser problème lors de la suite de l'installation. Pour résoudre ce problème, il suffit d'éditer le fichier `/etc/hosts` et d'y ajouter les informations suivantes `127.0.1.1 master`.
-```
-ubuntu@master:~$ cat /etc/hosts
-127.0.0.1 localhost
-127.0.1.1 master
-```
-Le ping fonctionnera part la suite : 
-```
-ubuntu@master:~$ ping master
-PING master (127.0.1.1) 56(84) bytes of data.
-64 bytes from master (127.0.1.1): icmp_seq=1 ttl=64 time=0.031 ms
-64 bytes from master (127.0.1.1): icmp_seq=2 ttl=64 time=0.050 ms
-```
-
+`source ~/.bashrc`
 Nous allons maintenant utiliser SDKMAN pour installer Java. Vous pouvez lister toutes les versions disponibles de JAVA via :
 ```
 ubuntu@master:~$ sdk list java
