@@ -335,9 +335,9 @@ sudo mv spark-defaults.conf.template spark-defaults.conf
 et nous ajoutons les lignes suivantes à la fin du fichier :
 ```
 spark.master            yarn
-spark.driver.memory     465m
-spark.yarn.am.memory    356m
-spark.executor.memory   465m
+spark.driver.memory     512m
+spark.yarn.am.memory    512m
+spark.executor.memory   512m
 spark.executor.cores    2
 ```
 Nous avons configuré les paramètres de mémoire avec le minimum requis pour que spark puisse fonctionner. 
