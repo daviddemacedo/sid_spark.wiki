@@ -4,7 +4,7 @@ Les étapes du travail à réaliser sont décrites ci-dessous. Allez jusqu’où
 1. Installation locale<br>
 (a) Installez Spark sur votre machine locale ;<br>
 (b) choisissez un ou plusieurs jeux de données sur http://data.gouv.fr/, https://opendata.lillemetropole.fr/ ou autre (ex: Twitter) ;<br>
-(c) décrivez le problème que vous choisissez de résoudre à partir de ces don- nées ;<br>
+(c) décrivez le problème que vous choisissez de résoudre à partir de ces données ;<br>
 (d) exprimez un algorithme de résolution de ce problème ;<br>
 (e) codez cet algorithme avec Spark dans le langage de votre choix (Scala, Python ou Java) ;<br>
 (f) testez ce programme avec votre installation locale.<br>
