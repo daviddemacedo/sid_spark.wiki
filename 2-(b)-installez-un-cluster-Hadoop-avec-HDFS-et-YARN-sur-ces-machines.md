@@ -268,6 +268,29 @@ et enfin `yarn-site.xml`, qui devrait ressembler à :
 </configuration>
 ```
 
+Ensuite, nous devons créer deux fichiers dans `/opt/hadoop/etc/hadoop/` qui indiquent à Hadoop quel instances doit être utilisé comme worker (slave) et quel instance doit être le noeud maître (NameNode). Créez un fichier nommé master dans le répertoire susmentionné et n'ajoutez qu'une seule ligne : <br>
+```
+master
+```
+Ensuite, créez un fichier nommé `workers`  dans le même répertoire et ajoutez tous les autres instances :
+```
+slave1
+slave2
+slave3
+slave4
+slave5
+```
+Enfin, redémarrez les instances pour que ces changements prennent effet. Lorsque tous les instances ont redémarré, sur le master lancez la commande :
+```
+hdfs namenode -format -force
+```
+Nous démarrons ensuite le HDFS avec les deux commandes suivantes: 
+```
+start-dfs.sh && start-yarn.sh
+```
+Nous pouvons tester le cluster en mettant des fichiers dans le HDFS à partir de n'importe quel instances (en utilisant `hadoop fs -put`) et en nous assurant qu'ils apparaissent sur d'autres instances (en utilisant `hadoop fs -ls`). Vous pouvez également vérifier que le cluster est opérationnel en ouvrant un navigateur web et en naviguant sur http://master:9870. Cette interface web vous donne accès à un explorateur de fichiers ainsi qu'à des informations sur la santé du cluster.
+
+
 
 
 
