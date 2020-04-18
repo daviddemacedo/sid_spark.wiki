@@ -109,8 +109,15 @@ ubuntu@master:~$ echo $JAVA_HOME
 Comme pour Java,  nous allons installer un utilitaire qui permet de gérer plusieurs versions de python sur nos instances, pyenv: 
 ```
 curl https://pyenv.run | bash
-exec $SHELL
 ```
+Ajouter les lignes suivantes à ~/.bashrc:
+```
+export PATH="/home/ubuntu/.pyenv/bin:$PATH"
+eval "$(pyenv init -)"
+eval "$(pyenv virtualenv-init -)"
+```
+Et enfin réinitialiser votre bash: <br> 
+`exec $SHELL`
 On va maintenant installer Python via pyenv: 
 ```
 pyenv install 3.8.2
