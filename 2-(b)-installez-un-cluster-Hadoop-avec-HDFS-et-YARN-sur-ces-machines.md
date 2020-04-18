@@ -292,7 +292,34 @@ Nous pouvons tester le cluster en mettant des fichiers dans le HDFS à partir de
 
 ![hadoop img web](https://github.com/daviddemacedo/sid_spark/blob/master/hadoop.png)
 
+## Configurer Spark en cluster
 
+Une partie de la configuration que nous avons effectuée ci-dessus était pour Hadoop YARN. Il s'agit d'un "négociateur de ressources" pour HDFS, qui orchestre la manière dont les fichiers sont déplacés et analysés dans le cluster. Pour que Spark puisse communiquer avec YARN, nous devons configurer deux autres variables d'environnement dans `~/.bashrc`:
+```
+export HADOOP_CONF_DIR=$HADOOP_HOME/etc/hadoop
+export LD_LIBRARY_PATH=$HADOOP_HOME/lib/native:$LD_LIBRARY_PATH
+```
+`$HADOOP_CONF_DIR` est le répertoire qui contient tous les fichiers de configuration *-site.xml que nous avons édités ci-dessus. Ensuite, nous créons le fichier de configuration Spark : 
+```
+cd $SPARK_HOME/conf
+sudo mv spark-defaults.conf.template spark-defaults.conf
+```
+et nous ajoutons les lignes suivantes à la fin du fichier :
+```
+spark.master            yarn
+spark.driver.memory     465m
+spark.yarn.am.memory    356m
+spark.executor.memory   465m
+spark.executor.cores    2
+```
+Nous avons configuré les paramètres de mémoire avec le minimum requis pour que spark puisse fonctionner. 
+
+Enfin pour que ces changement prennent effet, il faut redémarrer le cluster, pour cela : 
+```
+stop-dfs.sh && stop-yarn.sh
+
+start-dfs.sh && start-yarn.sh
+```
 
 
 
