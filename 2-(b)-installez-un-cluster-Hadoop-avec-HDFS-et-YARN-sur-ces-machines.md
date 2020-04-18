@@ -180,8 +180,8 @@ $ sudo mkdir -p /opt/hadoop_tmp/hdfs
 $ sudo chown ubuntu: –R /opt/hadoop_tmp
 ```
 
-Editez les fichiers suivants avec la configuration suivantes : 
-`core-site.xml`
+On va maintenant modifier certains fichiers de configuration dans le répertoire `/opt/hadoop/etc/hadoop` : <br>
+Le premier est `core-site.xml`. Modifiez-le pour qu'il ressemble à ce qui suit :
 ```
 <configuration>
   <property>
@@ -190,7 +190,83 @@ Editez les fichiers suivants avec la configuration suivantes :
   </property>
 </configuration>
 ```
+Le suivant est `hdfs-site.xml`, qui devrait ressembler :
+```
+<configuration>
+  <property>
+    <name>dfs.datanode.data.dir</name>
+    <value>/opt/hadoop_tmp/hdfs/datanode</value>
+  </property>
+  <property>
+    <name>dfs.namenode.name.dir</name>
+    <value>/opt/hadoop_tmp/hdfs/namenode</value>
+  </property>
+  <property>
+    <name>dfs.replication</name>
+    <value>5</value>
+  </property>
+</configuration> 
+```
+La valeur 5 correspond aux nombres de réplications voulu. Ici, nous auront 5 slaves, c'est pour cela que nous indiquons 5. 
 
+Le fichier suivant est `mapred-site.xml`, qui devrait ressembler à celui-ci :
+```
+<configuration>
+  <property>
+    <name>mapreduce.framework.name</name>
+    <value>yarn</value>
+  </property>
+  <property>
+    <name>yarn.app.mapreduce.am.resource.mb</name>
+    <value>256</value>
+  </property>
+  <property>
+    <name>mapreduce.map.memory.mb</name>
+    <value>128</value>
+  </property>
+  <property>
+    <name>mapreduce.reduce.memory.mb</name>
+    <value>128</value>
+  </property>
+</configuration> 
+```
+et enfin `yarn-site.xml`, qui devrait ressembler à :
+```
+<configuration>
+  <property>
+    <name>yarn.acl.enable</name>
+    <value>0</value>
+  </property>
+  <property>
+    <name>yarn.resourcemanager.hostname</name>
+    <value>pi1</value>
+  </property>
+  <property>
+    <name>yarn.nodemanager.aux-services</name>
+    <value>mapreduce_shuffle</value>
+  </property>
+  <property>
+    <name>yarn.nodemanager.auxservices.mapreduce.shuffle.class</name>  
+    <value>org.apache.hadoop.mapred.ShuffleHandler</value>
+  </property>
+  <property>
+    <name>yarn.nodemanager.resource.memory-mb</name>
+    <value>900</value>
+  </property>
+  <property>
+    <name>yarn.scheduler.maximum-allocation-mb</name>
+    <value>900</value>
+  </property>
+  <property>
+    <name>yarn.scheduler.minimum-allocation-mb</name>
+    <value>64</value>
+  </property>
+  <property>
+    <name>yarn.nodemanager.vmem-check-enabled</name>
+    <value>false</value>
+  </property>
+</configuration>
+```
 
 
 
