@@ -1,5 +1,39 @@
 Vous trouverez sur cette page, un guide afin d'installer une architecture Hadoop sous ubuntu avec 6 Instances.
-Toutes les actions sont à répéter sur chaque instance. 
+Toutes les actions sont à répéter sur chaque instance.
+
+## Préparation des Instances
+
+Au préalable, il est nécessaire d'effectuer des actions sur les instances afin que ces dernières puissent fonctionner en mode cluster et puissent communiquer entres elles. 
+
+Editer le fichier `/etc/hosts` et insérer l'ip de l'instance et son nom d'host. Egalement y insérer les ips et non d'host des autres instances. A la fin, le fichier devra ressembler à cela : 
+```
+ubuntu@master:~$ cat /etc/hosts
+127.0.0.1 localhost
+#Machine Hadoop Cluster
+172.28.100.xx slave5
+172.28.100.xx slave4
+172.28.100.xx slave3
+172.28.100.xx slave2
+172.28.100.75 slave1
+172.28.100.136 master
+``` 
+xx correspond à l'ip de la machine correspondantes. 
+
+Il est également nécessaire que les machines puissent se connecter entre elles. Pour que la connexion se fasse de manière sécuriser et que le mot de passe ne soit pas demander, nous allons faire des connexions via clés ssh. 
+Dans un premier temps, il est nécessaire de générer des clés: <br>
+```
+ubuntu@slave1:~$ ssh-keygen
+Generating public/private rsa key pair.
+Enter file in which to save the key (/home/ubuntu/.ssh/id_rsa): 
+Enter passphrase (empty for no passphrase): 
+Enter same passphrase again: 
+Your identification has been saved in /home/ubuntu/.ssh/id_rsa.
+Your public key has been saved in /home/ubuntu/.ssh/id_rsa.pub.
+```
+Copié le contenu de votre clé publique dans le fichier authorized_keys: <br>
+`cat id_rsa.pub >> authorized_keys `
+Copié également le contenu de la clé publique sur le fichier authorized_keys de toutes les autres instances. 
+
 
 ##  Installing Java 
 
