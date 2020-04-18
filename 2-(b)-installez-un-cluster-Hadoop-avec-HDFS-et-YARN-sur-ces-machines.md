@@ -19,7 +19,7 @@ ubuntu@master:~$ cat /etc/hosts
 ``` 
 xx correspond à l'ip de la machine correspondantes. 
 
-Il est également nécessaire que les machines puissent se connecter entre elles. Pour que la connexion se fasse de manière sécuriser et que le mot de passe ne soit pas demander, nous allons faire des connexions via clés ssh. 
+Il est également nécessaire que les machines puissent se connecter entre elles. Pour que la connexion se fasse de manière sécurisée et que le mot de passe ne soit pas demandé, nous allons faire des connexions via clés ssh. 
 Dans un premier temps, il est nécessaire de générer des clés: <br>
 ```
 ubuntu@slave1:~$ ssh-keygen
