@@ -172,6 +172,27 @@ Using Scala version 2.12.10, OpenJDK 64-Bit Server VM, 1.8.0_242
 Branch HEAD
 ```
 
+## Configuration du Cluster 
+
+Créez le répertoire suivant et modifiez ses autorisations afin qu'il vous appartienne: 
+```
+$ sudo mkdir -p /opt/hadoop_tmp/hdfs
+$ sudo chown ubuntu: –R /opt/hadoop_tmp
+```
+
+Editez les fichiers suivants avec la configuration suivantes : 
+`core-site.xml`
+```
+<configuration>
+  <property>
+    <name>fs.default.name</name>
+    <value>hdfs://pi1:9000</value>
+  </property>
+</configuration>
+```
+
+
+
 
 
 
