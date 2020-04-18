@@ -5,7 +5,7 @@ Toutes les actions sont à répéter sur chaque instance.
 
 Au préalable, il est nécessaire d'effectuer des actions sur les instances afin que ces dernières puissent fonctionner en mode cluster et puissent communiquer entres elles. 
 
-Editer le fichier `/etc/hosts` et insérer l'ip de l'instance et son nom d'host. Egalement y insérer les ips et non d'host des autres instances. A la fin, le fichier devra ressembler à cela : 
+Editer le fichier `/etc/hosts` et insérer l'ip de l'instance et son nom d'host. Egalement y insérer les ips et nom d'host des autres instances. A la fin, le fichier devrait ressembler à cela : 
 ```
 ubuntu@master:~$ cat /etc/hosts
 127.0.0.1 localhost
@@ -34,7 +34,11 @@ Copié le contenu de votre clé publique dans le fichier authorized_keys: <br>
 `cat id_rsa.pub >> authorized_keys `
 Copié également le contenu de la clé publique sur le fichier authorized_keys de toutes les autres instances. 
 
-
+Certains packages sont nécessaires en pré requis :
+```
+sudo apt-get update
+sudo apt-get install -y make build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev wget curl llvm libncurses5-dev libncursesw5-dev xz-utils tk-dev libffi-dev liblzma-dev zip unzip
+```
 ##  Installing Java 
 
 Hadoop nécessite l'installation de Java, et Ubuntu avec l'installation minimale n'a pas Java par défaut. Vous pouvez vérifier cela avec la commande :
@@ -49,10 +53,7 @@ sudo apt install openjdk-8-jre-headless
 ```
 
 Nous allons ignorer ces suggestions et installer Java d'une manière différente.<br>
-Hadoop fonctionne sans problème avec Java 8, mais peut rencontrer des bogues avec les versions plus récentes de Java. Nous allons donc installer Java 8 spécifiquement. Pour gérer plusieurs versions de Java, nous allons installer l'utilitaire [sdkman](https://sdkman.io/install) (au préalable, l'installation de zip & unzip est nécessaire) :<br>
-`sudo apt install zip unzip -y`
-
-On peut maintenant installer sdkman :<br>
+Hadoop fonctionne sans problème avec Java 8, mais peut rencontrer des bogues avec les versions plus récentes de Java. Nous allons donc installer Java 8 spécifiquement. Pour gérer plusieurs versions de Java, nous allons installer l'utilitaire [sdkman](https://sdkman.io/install) :<br>
 `curl -s "https://get.sdkman.io" | bash`
 
 A la fin de l'installation, il faut penser à "sourcer" le bash ou bien fermer le terminal et le réouvrir de nouveau afin que les variables d'environnements soient prises en compte: <br>
@@ -101,6 +102,26 @@ echo JAVA_HOME devrait maintenant nous donner le chemin vers le répertoire SDKM
 ```
 ubuntu@master:~$ echo $JAVA_HOME
 /home/ubuntu/.sdkman/candidates/java/8.0.242.hs-adpt/
+```
+
+## Installation de Python
+
+Comme pour Java,  nous allons installer un utilitaire qui permet de gérer plusieurs versions de python sur nos instances, pyenv: 
+```
+curl https://pyenv.run | bash
+exec $SHELL
+```
+On va maintenant installer Python via pyenv: 
+```
+pyenv install 3.8.2
+pyenv global 3.8.2
+```
+On vérifie que python est bien installé : 
+```
+ubuntu@slave1:/opt/hadoop/etc/hadoop$ python -V
+Python 3.8.2
+ubuntu@slave1:/opt/hadoop/etc/hadoop$ pip -V
+pip 19.2.3 from /home/ubuntu/.pyenv/versions/3.8.2/lib/python3.8/site-packages/pip (python 3.8)
 ```
 
 ## Installing Hadoop 
