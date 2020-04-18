@@ -186,7 +186,7 @@ Le premier est `core-site.xml`. Modifiez-le pour qu'il ressemble à ce qui suit 
 <configuration>
   <property>
     <name>fs.default.name</name>
-    <value>hdfs://pi1:9000</value>
+    <value>hdfs://master:9000</value>
   </property>
 </configuration>
 ```
@@ -239,7 +239,7 @@ et enfin `yarn-site.xml`, qui devrait ressembler à :
   </property>
   <property>
     <name>yarn.resourcemanager.hostname</name>
-    <value>pi1</value>
+    <value>master</value>
   </property>
   <property>
     <name>yarn.nodemanager.aux-services</name>
