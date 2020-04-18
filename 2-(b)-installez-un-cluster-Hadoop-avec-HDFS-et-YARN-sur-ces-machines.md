@@ -295,3 +295,4 @@ Nous pouvons tester le cluster en mettant des fichiers dans le HDFS à partir de
 
 
 
+
