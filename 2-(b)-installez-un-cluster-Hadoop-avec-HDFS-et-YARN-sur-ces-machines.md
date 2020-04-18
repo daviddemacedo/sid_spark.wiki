@@ -246,15 +246,15 @@ Le fichier suivant est `mapred-site.xml`, qui devrait ressembler à celui-ci :
   </property>
   <property>
     <name>yarn.app.mapreduce.am.resource.mb</name>
-    <value>256</value>
+    <value>512</value>
   </property>
   <property>
     <name>mapreduce.map.memory.mb</name>
-    <value>128</value>
+    <value>256</value>
   </property>
   <property>
     <name>mapreduce.reduce.memory.mb</name>
-    <value>128</value>
+    <value>256</value>
   </property>
 </configuration> 
 ```
@@ -279,15 +279,15 @@ et enfin `yarn-site.xml`, qui devrait ressembler à :
   </property>
   <property>
     <name>yarn.nodemanager.resource.memory-mb</name>
-    <value>900</value>
+    <value>1536</value>
   </property>
   <property>
     <name>yarn.scheduler.maximum-allocation-mb</name>
-    <value>900</value>
+    <value>1536</value>
   </property>
   <property>
     <name>yarn.scheduler.minimum-allocation-mb</name>
-    <value>64</value>
+    <value>128</value>
   </property>
   <property>
     <name>yarn.nodemanager.vmem-check-enabled</name>
