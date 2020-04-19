@@ -20,14 +20,14 @@ Télécharger le fichier sur GitHub https://github.com/steveloughran/winutils/tr
 ##  Step 2 : Installer les composants
 
 ### a) Installation de Java 8
-Lancer l'installation via le setup
-Puis Next
+Lancer l'installation via le setup <br>
+Puis Next<br>
 ![](https://user-images.githubusercontent.com/54117403/79695534-b2296d80-8277-11ea-8714-3ae182591d35.png)
-Puis Next
+Puis Next<br>
 ![](https://user-images.githubusercontent.com/54117403/79695576-ec930a80-8277-11ea-84c4-8be9d9ce7d88.png)
-Installation...
+Installation...<br>
 ![](https://user-images.githubusercontent.com/54117403/79695595-0df3f680-8278-11ea-9849-bec4b6243d18.png)
-Choisir l'emplacement d'installation
+Choisir l'emplacement d'installation<br>
 ![](https://user-images.githubusercontent.com/54117403/79695616-2b28c500-8278-11ea-8310-6112c63a6363.png)
 
 
