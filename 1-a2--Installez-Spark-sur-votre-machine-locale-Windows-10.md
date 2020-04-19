@@ -15,6 +15,6 @@ Télécharger Anaconda version 3.7 https://www.anaconda.com/
 ### d) Télécharger le fichier winutils.exe
 Télécharger le fichier sur GitHub https://github.com/steveloughran/winutils/tree/master/hadoop-2.7.1/bin
 
-![](https://user-images.githubusercontent.com/54117403/79695304-62967200-8276-11ea-916f-d8706450d1d5.png)
+![](https://user-images.githubusercontent.com/54117403/79695364-b739ed00-8276-11ea-8e3a-62a63b405112.png)
 
 
