@@ -43,7 +43,10 @@ Sélectionner All users<br>
 ![](https://user-images.githubusercontent.com/54117403/79696191-6d9fd100-827b-11ea-8737-4b38c36630a1.png)<br>
 <br>
 ![](https://user-images.githubusercontent.com/54117403/79696208-96c06180-827b-11ea-9153-139de96a93e7.png)
-
+<br>
+Vérifier l'installation de Python avec une fenêtre commande windows <br>
+![](https://user-images.githubusercontent.com/54117403/79696601-ec960900-827d-11ea-9b11-ef4e13c5be7e.png)
+ 
 
 
 
