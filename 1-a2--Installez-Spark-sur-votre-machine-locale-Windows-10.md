@@ -47,7 +47,12 @@ Sélectionner All users<br>
 Vérifier l'installation de Python avec une fenêtre commande windows <br>
 ![](https://user-images.githubusercontent.com/54117403/79696601-ec960900-827d-11ea-9b11-ef4e13c5be7e.png)
  
-### c) Installation de Spark
+### c) Installation de winutils.exe
+Créer sous C: un dossier _**hadoop**_. Puis sous hadoop un dossier **_bin_**.<br>
+Puis déposer dans _**bin**_ le fichier _**winutils.exe**_
+
+
+### d) Installation de Spark
 Décompresser sous C: le fichier téléchargé _**spark-2.4.5-bin-hadoop2.7.gz**_ <br>
 ![](https://user-images.githubusercontent.com/54117403/79696914-d2f5c100-827f-11ea-8281-e8adf8e7bbb8.png)<br>
 <br>
