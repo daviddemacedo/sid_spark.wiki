@@ -49,7 +49,7 @@ Vérifier l'installation de Python avec une fenêtre commande windows <br>
  
 ### c) Installation de winutils.exe
 Créer sous C: un dossier _**hadoop**_. Puis sous hadoop un dossier **_bin_**.<br>
-Puis déposer dans _**bin**_ le fichier _**winutils.exe**_
+Puis déposer dans _**bin**_ le fichier _**winutils.exe**_ <br>
 
 
 ### d) Installation de Spark
@@ -62,9 +62,14 @@ Dans le répertoire conf supprimer les _**.template**_ dans les noms des fichier
 
 Aller dans Panneau de configuration / Système et sécurité / Système / Paramètres système avancés <br>
 Cliquez sur ![](https://user-images.githubusercontent.com/54117403/79698366-c164e700-8288-11ea-951e-ae5debf4efb6.png)<br>
-![](https://user-images.githubusercontent.com/54117403/79698407-ff620b00-8288-11ea-8c7d-3c3fd4dc01a0.png)
+![](https://user-images.githubusercontent.com/54117403/79698407-ff620b00-8288-11ea-8c7d-3c3fd4dc01a0.png)<br>
 
-Dans Variables utilisateurs cliquez sur Nouvelle
+Dans Variables utilisateurs cliquez sur Nouvelle 
+Procéder aux créations suivantes :
+Nom de la variable : JAVA_HOME    Valeur de la variable : C:\hadoop\bin
+Nom de la variable : HADOOP_HOME    Valeur de la variable : C:\hadoop\bin
+Nom de la variable : SPARK_HOME    Valeur de la variable : C:\hadoop\bin     
+
 
 
 
