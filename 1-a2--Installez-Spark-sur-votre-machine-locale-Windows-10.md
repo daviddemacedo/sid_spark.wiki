@@ -50,8 +50,11 @@ Vérifier l'installation de Python avec une fenêtre commande windows <br>
 ### c) Installation de Spark
 Décompresser sous C: le fichier téléchargé _**spark-2.4.5-bin-hadoop2.7.gz**_ <br>
 ![](https://user-images.githubusercontent.com/54117403/79696914-d2f5c100-827f-11ea-8281-e8adf8e7bbb8.png)<br>
+<br>
+Dans le répertoire conf supprimer les _**.template**_ dans les noms des fichiers suivant :<br>
+(Exemple : _**docker.properties.template**_  =>  _**docker.properties**_ )<br>
+![](https://user-images.githubusercontent.com/54117403/79698188-8c0bc980-8287-11ea-8218-765364a84d07.png)<br>
 
-Dans le répertoire conf supprimer les .template dans les noms des fichiers
 
 
 
