@@ -64,11 +64,14 @@ Aller dans Panneau de configuration / Système et sécurité / Système / Param�
 Cliquez sur ![](https://user-images.githubusercontent.com/54117403/79698366-c164e700-8288-11ea-951e-ae5debf4efb6.png)<br>
 ![](https://user-images.githubusercontent.com/54117403/79698407-ff620b00-8288-11ea-8c7d-3c3fd4dc01a0.png)<br>
 
-Dans Variables utilisateurs cliquez sur Nouvelle 
-Procéder aux créations suivantes :
-Nom de la variable : JAVA_HOME    Valeur de la variable : C:\Program Files\Java\jre1.8.0_241
-Nom de la variable : HADOOP_HOME    Valeur de la variable : C:\hadoop\bin
-Nom de la variable : SPARK_HOME    Valeur de la variable : C:\hadoop\bin     
+Dans Variables utilisateurs cliquez sur Nouvelle<br> 
+Procéder aux créations suivantes :<br>
+Nom de la variable : JAVA_HOME    Valeur de la variable : C:\Program Files\Java\jre1.8.0_241<br>
+Nom de la variable : HADOOP_HOME  Valeur de la variable : C:\hadoop\bin<br>
+Nom de la variable : SPARK_HOME   Valeur de la variable : C:\spark-2.4.5-bin-hadoop2.7<br>
+
+
+
 
 
 
