@@ -35,6 +35,11 @@ Choisir l'emplacement d'installation<br>
 Ouvrir une console de commande Windows pour vérifier la version installée<br>
 ![](https://user-images.githubusercontent.com/54117403/79695896-a9d23200-8279-11ea-8c15-ec06e4fd18a1.png)
 
+### b) Installation d'Anaconda
+Lancer l'installateur '''Anaconda3.2020/02-Windows-x86_64.exe'''
+
+
+
 
 
 
