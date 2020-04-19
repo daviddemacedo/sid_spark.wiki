@@ -66,9 +66,13 @@ Cliquez sur ![](https://user-images.githubusercontent.com/54117403/79698366-c164
 
 Dans Variables utilisateurs cliquez sur Nouvelle<br> 
 Procéder aux créations suivantes :<br>
-Nom de la variable : JAVA_HOME    Valeur de la variable : C:\Program Files\Java\jre1.8.0_241<br>
-Nom de la variable : HADOOP_HOME  Valeur de la variable : C:\hadoop\bin<br>
-Nom de la variable : SPARK_HOME   Valeur de la variable : C:\spark-2.4.5-bin-hadoop2.7<br>
+Nom de la variable : **JAVA_HOME**    Valeur de la variable : **C:\Program Files\Java\jre1.8.0_241**<br>
+Nom de la variable : **HADOOP_HOME**  Valeur de la variable : **C:\hadoop\bin**<br>
+Nom de la variable : **SPARK_HOME**   Valeur de la variable : **C:\spark-2.4.5-bin-hadoop2.7**<br>
+<br>
+Dans les **Variables systèmes** se positionner sur **Path** et cliquer sur Modifier 
+
+
 
 
 
