@@ -1,16 +1,19 @@
 ##  Step 1 : Téléchargez les composants
 
-### Téléchargement de Spark
+### a) Téléchargement de Spark
 La version de Spark est disponible sur le site d'Apache https://spark.apache.org/downloads.html
 ![](https://user-images.githubusercontent.com/54117403/79692135-cf544100-8263-11ea-92fb-1b46cbde48a7.png)
  
-### Téléchargez Java 8
+### b) Téléchargez Java 8
 La version 8 de Java https://www.java.com/fr/download/
 ![](https://user-images.githubusercontent.com/54117403/79693224-b058ad80-8269-11ea-9653-bacfdd78df2f.PNG)
 
-### Télécharger Anaconda
+### c) Télécharger Anaconda
 Télécharger Anaconda version 3.7 https://www.anaconda.com/
-![](https://user-images.githubusercontent.com/54117403/79695111-18f95780-8275-11ea-926a-73c80e871070.png)
+![](https://user-images.githubusercontent.com/54117403/79695176-a76dd900-8275-11ea-862c-44e69e3c7dd6.png)
 
-### Télécharger le fichier winutils.exe
+### d) Télécharger le fichier winutils.exe
+Télécharger le fichier sur GitHub https://github.com/steveloughran/winutils/tree/master/hadoop-2.7.1/bin
+![](https://user-images.githubusercontent.com/54117403/79695201-d5ebb400-8275-11ea-8508-531c369e5fd6.png)
+
 
