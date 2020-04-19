@@ -29,7 +29,8 @@ Installation...<br>
 ![](https://user-images.githubusercontent.com/54117403/79695595-0df3f680-8278-11ea-9849-bec4b6243d18.png)<br>
 Choisir l'emplacement d'installation<br>
 ![](https://user-images.githubusercontent.com/54117403/79695616-2b28c500-8278-11ea-8310-6112c63a6363.png)<br>
-
+<br>
+![](https://user-images.githubusercontent.com/54117403/79695783-0b45d100-8279-11ea-8fe0-3428789bbf7c.png)
 
 
 
