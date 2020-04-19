@@ -30,7 +30,11 @@ Installation...<br>
 Choisir l'emplacement d'installation<br>
 ![](https://user-images.githubusercontent.com/54117403/79695616-2b28c500-8278-11ea-8310-6112c63a6363.png)<br>
 <br>
-![](https://user-images.githubusercontent.com/54117403/79695783-0b45d100-8279-11ea-8fe0-3428789bbf7c.png)
+![](https://user-images.githubusercontent.com/54117403/79695783-0b45d100-8279-11ea-8fe0-3428789bbf7c.png)<br>
+
+Ouvrir une console de commande Windows pour vérifier la version installée<br>
+![](https://user-images.githubusercontent.com/54117403/79695896-a9d23200-8279-11ea-8c15-ec06e4fd18a1.png)
+
 
 
 
