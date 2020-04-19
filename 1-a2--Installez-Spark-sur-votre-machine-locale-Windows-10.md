@@ -71,12 +71,20 @@ Nom de la variable : **HADOOP_HOME**  Valeur de la variable : **C:\hadoop\bin**<
 Nom de la variable : **SPARK_HOME**   Valeur de la variable : **C:\spark-2.4.5-bin-hadoop2.7**<br>
 <br>
 Dans les **Variables systèmes** appuyer sur Nouvelle et procéder à la création suivante <br>
-Nom de la variable : **SPARK_PYTHON**   Valeur de la variable : **C:\ProgramData\Anaconda3\park-2.4.5-bin-hadoop2.7**<br>
+Nom de la variable : **SPARK_PYTHON**   Valeur de la variable : **C:\ProgramData\Anaconda3\python.exe** <br>
+<br>
 Toujours dans les **Variables systèmes** se positionner sur **Path** et cliquer sur Modifier <br>
 Ajouter les lignes suivantes via le bouton **Nouveau** <br>
 %SPARK_HOME%\bin <br>
 %HADOOP_HOME%\bin <br>
 %JAVA_HOME%\bin <br>
+
+Refermer les fenêtres et tester le lancment de Spark avec Python via la console Anaconda <br>
+![](https://user-images.githubusercontent.com/54117403/79699621-f117ed00-8290-11ea-8854-8ac556a21ec6.png)
+<br>
+Dans la console taper **pyspark** <br> et vérifier que le message "**Using Python**" est présent <br>
+![](https://user-images.githubusercontent.com/54117403/79699755-b2366700-8291-11ea-9bf8-94c17d452cc3.png)
+
 
 
 
