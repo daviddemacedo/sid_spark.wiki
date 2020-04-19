@@ -70,8 +70,13 @@ Nom de la variable : **JAVA_HOME**    Valeur de la variable : **C:\Program Files
 Nom de la variable : **HADOOP_HOME**  Valeur de la variable : **C:\hadoop\bin**<br>
 Nom de la variable : **SPARK_HOME**   Valeur de la variable : **C:\spark-2.4.5-bin-hadoop2.7**<br>
 <br>
-Dans les **Variables systèmes** se positionner sur **Path** et cliquer sur Modifier 
-
+Dans les **Variables systèmes** appuyer sur Nouvelle et procéder à la création suivante <br>
+Nom de la variable : **SPARK_PYTHON**   Valeur de la variable : **C:\ProgramData\Anaconda3\park-2.4.5-bin-hadoop2.7**<br>
+Toujours dans les **Variables systèmes** se positionner sur **Path** et cliquer sur Modifier <br>
+Ajouter les lignes suivantes via le bouton **Nouveau** <br>
+%SPARK_HOME%\bin <br>
+%HADOOP_HOME%\bin <br>
+%JAVA_HOME%\bin <br>
 
 
 
