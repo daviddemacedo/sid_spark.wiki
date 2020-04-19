@@ -66,7 +66,7 @@ Cliquez sur ![](https://user-images.githubusercontent.com/54117403/79698366-c164
 
 Dans Variables utilisateurs cliquez sur Nouvelle 
 Procéder aux créations suivantes :
-Nom de la variable : JAVA_HOME    Valeur de la variable : C:\hadoop\bin
+Nom de la variable : JAVA_HOME    Valeur de la variable : C:\Program Files\Java\jre1.8.0_241
 Nom de la variable : HADOOP_HOME    Valeur de la variable : C:\hadoop\bin
 Nom de la variable : SPARK_HOME    Valeur de la variable : C:\hadoop\bin     
 
