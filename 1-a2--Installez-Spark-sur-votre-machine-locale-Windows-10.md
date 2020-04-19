@@ -55,7 +55,11 @@ Dans le répertoire conf supprimer les _**.template**_ dans les noms des fichier
 (Exemple : _**docker.properties.template**_  =>  _**docker.properties**_ )<br>
 ![](https://user-images.githubusercontent.com/54117403/79698188-8c0bc980-8287-11ea-8218-765364a84d07.png)<br>
 
-Aller dans Panneau de configuration / Système et sécurité / Système / Paramètres système avancés 
+Aller dans Panneau de configuration / Système et sécurité / Système / Paramètres système avancés <br>
+Cliquez sur ![](https://user-images.githubusercontent.com/54117403/79698366-c164e700-8288-11ea-951e-ae5debf4efb6.png)<br>
+![](https://user-images.githubusercontent.com/54117403/79698407-ff620b00-8288-11ea-8c7d-3c3fd4dc01a0.png)
+
+
 
 
 
