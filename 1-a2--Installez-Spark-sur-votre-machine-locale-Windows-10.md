@@ -6,4 +6,4 @@ La version de Spark est disponible sur le site d'Apache https://spark.apache.org
 
 ##  Step 2 : Téléchargez Java 8
 La version 8 de Java https://www.java.com/fr/download/
-https://user-images.githubusercontent.com/54117403/79693224-b058ad80-8269-11ea-9653-bacfdd78df2f.PNG
+![](https://user-images.githubusercontent.com/54117403/79693224-b058ad80-8269-11ea-9653-bacfdd78df2f.PNG)
