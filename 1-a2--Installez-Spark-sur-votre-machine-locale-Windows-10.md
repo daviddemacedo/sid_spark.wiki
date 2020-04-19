@@ -39,7 +39,7 @@ Ouvrir une console de commande Windows pour vérifier la version installée<br>
 Lancer l'installateur _**Anaconda3.2020/02-Windows-x86_64.exe**_ <br>
 ![](https://user-images.githubusercontent.com/54117403/79696159-37fae800-827b-11ea-9729-f863568f7601.png)<br>
 
-Sélectionner All users
+Sélectionner All users<br>
 ![](https://user-images.githubusercontent.com/54117403/79696191-6d9fd100-827b-11ea-8737-4b38c36630a1.png)<br>
 <br>
 ![](https://user-images.githubusercontent.com/54117403/79696208-96c06180-827b-11ea-9153-139de96a93e7.png)
