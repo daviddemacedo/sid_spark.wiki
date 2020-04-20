@@ -12,8 +12,8 @@ ubuntu@master:~$ cat /etc/hosts
 #Machine Hadoop Cluster
 172.28.100.xx slave5
 172.28.100.xx slave4
-172.28.100.xx slave3
-172.28.100.xx slave2
+172.28.100.78 slave3
+172.28.100.91 slave2
 172.28.100.75 slave1
 172.28.100.136 master
 ``` 
