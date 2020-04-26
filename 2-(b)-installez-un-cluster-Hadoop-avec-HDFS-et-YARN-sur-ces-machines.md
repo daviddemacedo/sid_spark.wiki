@@ -235,7 +235,7 @@ Le suivant est `hdfs-site.xml`, qui devrait ressembler :
   </property>
 </configuration> 
 ```
-La valeur 5 correspond aux nombres de réplications voulu. Ici, nous auront 5 slaves, c'est pour cela que nous indiquons 5. 
+La valeur 5 correspond aux nombres de réplications voulues. Ici, nous auront 5 slaves, c'est pour cela que nous indiquons 5. 
 
 Le fichier suivant est `mapred-site.xml`, qui devrait ressembler à celui-ci :
 ```
@@ -296,7 +296,7 @@ et enfin `yarn-site.xml`, qui devrait ressembler à :
 </configuration>
 ```
 
-Ensuite, nous devons créer deux fichiers dans `/opt/hadoop/etc/hadoop/` qui indiquent à Hadoop quel instances doit être utilisé comme worker (slave) et quel instance doit être le noeud maître (NameNode). Créez un fichier nommé master dans le répertoire susmentionné et n'ajoutez qu'une seule ligne : <br>
+Ensuite, nous devons créer deux fichiers dans `/opt/hadoop/etc/hadoop/` qui indiquent à Hadoop quelle instance doit être utilisée comme worker (slave) et quelle instance doit être le noeud maître (NameNode). Créez un fichier nommé master dans le répertoire susmentionné et n'ajoutez qu'une seule ligne : <br>
 ```
 master
 ```
@@ -316,7 +316,7 @@ Nous démarrons ensuite le HDFS avec les deux commandes suivantes:
 ```
 start-dfs.sh && start-yarn.sh
 ```
-Nous pouvons tester le cluster en mettant des fichiers dans le HDFS à partir de n'importe quel instances (en utilisant `hadoop fs -put`) et en nous assurant qu'ils apparaissent sur d'autres instances (en utilisant `hadoop fs -ls`). Vous pouvez également vérifier que le cluster est opérationnel en ouvrant un navigateur web et en naviguant sur http://master:9870. Cette interface web vous donne accès à un explorateur de fichiers ainsi qu'à des informations sur la santé du cluster.
+Nous pouvons tester le cluster en mettant des fichiers dans le HDFS à partir de n'importe quelles instances (en utilisant `hadoop fs -put`) et en nous assurant qu'ils apparaissent sur d'autres instances (en utilisant `hadoop fs -ls`). Vous pouvez également vérifier que le cluster est opérationnel en ouvrant un navigateur web et en naviguant sur http://master:9870. Cette interface web vous donne accès à un explorateur de fichiers ainsi qu'à des informations sur la santé du cluster.
 
 ![hadoop img web](https://github.com/daviddemacedo/sid_spark/blob/master/hadoop.png)
 
