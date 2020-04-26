@@ -39,9 +39,9 @@ Certains packages sont nécessaires en pré requis :
 sudo apt-get update
 sudo apt-get install -y make build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev wget curl llvm libncurses5-dev libncursesw5-dev xz-utils tk-dev libffi-dev liblzma-dev zip unzip
 ```
-##  Installing Java 
+##  Installation de Java 
 
-Hadoop nécessite l'installation de Java, et Ubuntu avec l'installation minimale n'a pas Java par défaut. Vous pouvez vérifier cela avec la commande :
+Hadoop nécessite l'installation de Java et Ubuntu avec l'installation minimale n'a pas Java par défaut. Vous pouvez vérifier cela avec la commande :
 ```
 java -version
 
@@ -118,12 +118,12 @@ eval "$(pyenv virtualenv-init -)"
 ```
 Et enfin réinitialiser votre bash: <br> 
 `exec $SHELL`
-On va maintenant installer Python via pyenv: 
+Nous allons maintenant installer Python via pyenv: 
 ```
 pyenv install 3.8.2
 pyenv global 3.8.2
 ```
-On vérifie que python est bien installé : 
+Vérification que python est bien installé : 
 ```
 ubuntu@slave1:/opt/hadoop/etc/hadoop$ python -V
 Python 3.8.2
@@ -131,7 +131,7 @@ ubuntu@slave1:/opt/hadoop/etc/hadoop$ pip -V
 pip 19.2.3 from /home/ubuntu/.pyenv/versions/3.8.2/lib/python3.8/site-packages/pip (python 3.8)
 ```
 
-## Installing Hadoop 
+## Installation de Hadoop 
 
 Une fois Java installé, l'étape suivante consiste à installer Hadoop. Vous pouvez [obtenir la version la plus récente de Hadoop sur le site web d'Apache](https://hadoop.apache.org/releases.html). Au moment où nous écrivons ces lignes, cette version est Hadoop 3.2.1 (sortie le 22 septembre 2019). Nous allons télécharger cette version via wget : <br>
 `ubuntu@master:~$ wget https://mirrors.ircam.fr/pub/apache/hadoop/common/hadoop-3.2.1/hadoop-3.2.1.tar.gz`
@@ -166,9 +166,9 @@ Pour que le HDFS fonctionne correctement par la suite, nous devons également d�
 et l'éditer pour qu'elle corresponde à la variable JAVA_HOME que nous avons définie précédemment : <br>
 `export JAVA_HOME=/home/ubuntu/.sdkman/candidates/java/8.0.242.hs-adpt/`
 
-## Installing Spark
+## Installation de Spark
 
-Le dernier logiciel que nous voulons installer est Apache Spark. Nous allons l'installer de la même manière que nous avons installé Hadoop, ci-dessus. Tout d'abord, récupérez le fichier *.tgz le plus récent sur le site web de [Apache Spark](https://spark.apache.org/). J'ai téléchargé la vesion de Spark 3.0.0 (Dec 23 2019) pré-built pour Apache Hadoop 3.2 et plus avec la commande : <br>
+Le dernier logiciel que nous voulons installer est Apache Spark. Nous allons l'installer de la même manière que nous avons installé Hadoop, ci-dessus. Tout d'abord, récupérez le fichier *.tgz le plus récent sur le site web de [Apache Spark](https://spark.apache.org/). Nous avons téléchargé la version de Spark 3.0.0 (Dec 23 2019) pré-built pour Apache Hadoop 3.2 et plus avec la commande : <br>
 `ubuntu@master:~$ wget http://apache.crihan.fr/dist/spark/spark-3.0.0-preview2/spark-3.0.0-preview2-bin-hadoop3.2.tgz`
 
 Comme pour Hadoop, décompressez l'archive avec tar vers le répertoire /opt/ :<br>
