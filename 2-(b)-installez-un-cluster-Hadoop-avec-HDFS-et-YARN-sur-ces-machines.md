@@ -10,8 +10,8 @@ Editer le fichier `/etc/hosts` et insérer l'ip de l'instance et son nom d'host.
 ubuntu@master:~$ cat /etc/hosts
 127.0.0.1 localhost
 #Machine Hadoop Cluster
-172.28.100.xx slave5
-172.28.100.xx slave4
+172.28.100.89 slave5
+172.28.100.71 slave4
 172.28.100.78 slave3
 172.28.100.91 slave2
 172.28.100.75 slave1
