@@ -2,7 +2,7 @@
 Ouvrir un terminal et taper la commande suivante : <br>
 `/usr/bin/ruby -e “$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)”`
 
-Enter votre mot de passe lorsqu'il est demandé. 
+Entrer votre mot de passe lorsqu'il est demandé. 
 
 ```==> Cleaning up /Library/Caches/Homebrew...
 ==> Migrating /Library/Caches/Homebrew to /Users/apple/Library/Caches/Homebrew..
@@ -28,7 +28,7 @@ Pour installer Java, Scala et Apache Spark en ligne de commande via le terminal,
 Pour installer Java en ligne de commande, entrez et exécutez la commande suivante dans le Terminal :<br>
 `brew cask install java`
 
-Vous devriez obtenir, l'écran, suivant : 
+Vous devriez obtenir l'écran suivant : 
 ```If your Java application still asks for JRE installation, you might need
 to reboot or logout/login.
  
@@ -51,12 +51,12 @@ Password:
 ? java was successfully installed!
 ```
 
-## Step 4 : Install Scala
+## Step 4 : Installation de Scala
 
 Pour installer Scala via la ligne de commande, entrez et exécutez la commande suivante dans le terminal :<br>
 `brew install scala`
 
-Vous devriez obtenir, l'écran, suivant : 
+Vous devriez obtenir l'écran suivant : 
 ```apples-MBP:~ Prasanth$ brew install scala
 Updating Homebrew...
 ==> Auto-updated Homebrew!
@@ -84,7 +84,7 @@ Bash completion has been installed to:
 Pour installer Apache Spark via la ligne de commande, entrez et exécutez la commande suivante dans le Terminal : <br>
 `brew install apache-spark`
 
-Vous devriez obtenir, l'écran, suivant : 
+Vous devriez obtenir l'écran suivant : 
 ```apples-MBP:~ Prasanth$ brew install apache-spark
 ==> Using the sandbox
 ==> Downloading https://www.apache.org/dyn/closer.lua?path=spark/spark-2.2.0/spa
@@ -93,12 +93,12 @@ Vous devriez obtenir, l'écran, suivant :
 ? /usr/local/Cellar/apache-spark/2.2.0: 1,318 files, 221.5MB, built in 12 minutes 8 seconds
 ```
 
-## Step 6 : Verifying installation
+## Step 6 : Vérifier l'installation
 
 Pour vérifier si l'installation est réussie, lancez spark en utilisant la commande suivante dans Terminal :<br>
 `spark-shell`
 
-Vous devriez obtenir, l'écran, suivant : 
+Vous devriez obtenir l'écran suivant : 
 ```pples-MBP:~ Prasanth$ spark-shell
 Using Spark's default log4j profile: org/apache/spark/log4j-defaults.properties
 Setting default log level to "WARN".
