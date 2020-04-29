@@ -199,6 +199,30 @@ Welcome to
 Using Scala version 2.12.10, OpenJDK 64-Bit Server VM, 1.8.0_242
 Branch HEAD
 ```
+Pour pouvoir faire fonctionner spark avec l'interpréteur Python _Pyspark_, il est nécessaire d'ajouter les 2 lignes suivantes dans le fichier `/opt/spark/conf/spark-env.sh` : <br>
+export PYSPARK_PYTHON=/usr/bin/python3
+export PYSPARK_DRIVER_PYTHON=/usr/bin/python3 
+
+On peut tester que cela fonctionne en tapant directement : 
+```
+ubuntu@master:/opt/spark/conf$ pyspark 
+Python 3.6.9 (default, Apr 18 2020, 01:56:04) 
+[GCC 8.4.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+2020-04-29 22:56:14,266 WARN yarn.Client: Neither spark.yarn.jars nor spark.yarn.archive is set, falling back to uploading libraries under SPARK_HOME.
+Welcome to
+      ____              __
+     / __/__  ___ _____/ /__
+    _\ \/ _ \/ _ `/ __/  '_/
+   /__ / .__/\_,_/_/ /_/\_\   version 3.0.0-preview2
+      /_/
+
+Using Python version 3.6.9 (default, Apr 18 2020 01:56:04)
+SparkSession available as 'spark'.
+>>> 
+```
 
 ## Configuration du Cluster 
 
@@ -321,7 +345,7 @@ Nous pouvons tester le cluster en mettant des fichiers dans le HDFS à partir de
 
 ## Explication des paramètres mémoire 
 
-L'allocation de la mémoire peut être délicate sur des instances avec peut de RAM car les valeurs par défaut ne conviennent pas aux instances avec moins de 8 Go de RAM. Nous avons donc essayer de personnaliser les paramètres mémoire pour nos instances qui possèdent 4go de RAM. 
+L'allocation de la mémoire peut être délicate sur des instances avec peut de RAM car les valeurs par défaut ne conviennent pas aux instances avec moins de 8 Go de RAM. Nous avons donc essayé de personnaliser les paramètres mémoire pour nos instances qui possèdent 4go de RAM. 
 
 Un job YARN est exécuté avec deux types de ressources :
 
