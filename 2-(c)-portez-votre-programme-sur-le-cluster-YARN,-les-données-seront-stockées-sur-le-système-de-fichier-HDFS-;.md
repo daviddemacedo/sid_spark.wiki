@@ -21,3 +21,16 @@ Found 12 items
 -rw-r--r--   1 ubuntu supergroup    4557000 2020-04-23 11:04 /jdd/caracteristiques_2016.csv
 -rw-r--r--   1 ubuntu supergroup  116056748 2020-04-23 11:04 /jdd/code-postal-code-insee-2015.csv
 ```
+
+Nous avons fait de mêmes avec notre script Python, et enfin nous avons également crée un répertoire logs afin que les logs d'éxécutions de spark y soient présents:
+```
+ubuntu@master:/opt/hadoop_tmp/hdfs$ hdfs dfs -ls /
+Found 5 items
+drwxr-xr-x   - ubuntu supergroup          0 2020-04-18 15:59 /input
+drwxr-xr-x   - ubuntu supergroup          0 2020-04-23 11:04 /jdd
+drwxr-xr-x   - ubuntu supergroup          0 2020-04-29 13:48 /logs
+drwxr-xr-x   - ubuntu supergroup          0 2020-04-24 00:13 /scripts
+drwxr-xr-x   - ubuntu supergroup          0 2020-04-18 23:56 /user
+```
+
+
