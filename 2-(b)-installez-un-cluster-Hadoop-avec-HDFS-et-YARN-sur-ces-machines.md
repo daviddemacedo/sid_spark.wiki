@@ -200,9 +200,10 @@ Using Scala version 2.12.10, OpenJDK 64-Bit Server VM, 1.8.0_242
 Branch HEAD
 ```
 Pour pouvoir faire fonctionner spark avec l'interpréteur Python _Pyspark_, il est nécessaire d'ajouter les 2 lignes suivantes dans le fichier `/opt/spark/conf/spark-env.sh` : <br>
+```
 export PYSPARK_PYTHON=/usr/bin/python3
 export PYSPARK_DRIVER_PYTHON=/usr/bin/python3 
-
+```
 On peut tester que cela fonctionne en tapant directement : 
 ```
 ubuntu@master:/opt/spark/conf$ pyspark 
