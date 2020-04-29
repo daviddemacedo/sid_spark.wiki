@@ -9,9 +9,9 @@ Pour chaque accident corporel (soit un accident survenu sur une voie ouverte à 
 ## Organisation des données.<br>
 Les bases données sont disponibles par années et sont composées de 4 fichiers au format .csv : <br>
 <ol>
-<li>Caractéristiques (Numéro accident, date, heure, département, commune, …) </li><br>
-<li>Lieux (Catégorie route, voie, régime de circulation, infrastructure, largeur chaussée, …) </li><br>
-<li>Véhicules (Catégorie véhicule, identifiant, sens de circulation, point de choc, obstacle heurté, …) </li><br>
-<li>Usagers ( Catégorie usager, année de naissance, sexe, place dans le véhicule, …) </li>
+<li><strong>Caractéristiques<strong> (Numéro accident, date, heure, département, commune, …) </li><br>
+<li><strong>Lieux<strong> (Catégorie route, voie, régime de circulation, infrastructure, largeur chaussée, …) </li><br>
+<li><strong>Véhicules<strong> (Catégorie véhicule, identifiant, sens de circulation, point de choc, obstacle heurté, …) </li><br>
+<li><strong>Usagers<strong> ( Catégorie usager, année de naissance, sexe, place dans le véhicule, …) </li>
 </ol>
 Un fichier pdf donne un descriptif des informations et des champs disponibles dans ces bases de données : <br> https://www.data.gouv.fr/fr/datasets/r/8d4df329-bbbb-434c-9f1f-596d78ad529f
