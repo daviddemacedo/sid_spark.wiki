@@ -33,4 +33,9 @@ drwxr-xr-x   - ubuntu supergroup          0 2020-04-24 00:13 /scripts
 drwxr-xr-x   - ubuntu supergroup          0 2020-04-18 23:56 /user
 ```
 
+Il est également possible de visualiser le cluster hadoop via une interface web : 
+![](https://github.com/daviddemacedo/sid_spark/blob/master/img/hdfs.png)
+![](https://github.com/daviddemacedo/sid_spark/blob/master/img/hdfs1.png)
+![](https://github.com/daviddemacedo/sid_spark/blob/master/img/hdfs2.png)
+
 
