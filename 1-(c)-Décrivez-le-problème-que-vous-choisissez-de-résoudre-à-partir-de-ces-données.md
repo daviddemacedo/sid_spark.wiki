@@ -12,7 +12,7 @@ Nous sélectionnons les fichiers annuels Caractéristiques.csv qui comportent le
 <strong>Com</strong> : Commune : Le numéro de commune est un code donné par l‘INSEE (code à 3 chiffres). <br><br>
 ![](https://user-images.githubusercontent.com/54117403/80632093-03471780-8a57-11ea-928a-9c15ed3b9d11.jpg)
 <br><br>
-En complément nous avons également besoin du fichier de données de l’INSEE qui permet d’associer les numéros de département et de commune au nom littéral des communes.
+En complément nous avons également besoin du fichier de données de l’INSEE qui permet d’associer les numéros de départements et de communes au nom littéral des communes.
 https://public.opendatasoft.com/explore/dataset/code-postal-code-insee-2015/table/
 
 Dans ce fichier nous utiliserons les champs : <br>
