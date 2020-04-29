@@ -1,5 +1,6 @@
 ## Problématique
 Connaître les 10 communes où se sont déroulés le plus d’accidents sur les dix dernières années.<br>
+![](https://user-images.githubusercontent.com/54117403/80631725-78661d00-8a56-11ea-9dd1-8e105ee0822a.PNG)
 
 ## Sélection des fichiers de données
 Nous sélectionnons les fichiers annuels Caractéristiques.csv qui comportent les champs nécessaires à notre étude :<br>
