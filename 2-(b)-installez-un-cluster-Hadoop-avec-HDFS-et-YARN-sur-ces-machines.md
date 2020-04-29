@@ -207,9 +207,8 @@ Créez le répertoire suivant et modifiez ses autorisations afin qu'il vous appa
 $ sudo mkdir -p /opt/hadoop_tmp/hdfs
 $ sudo chown ubuntu: –R /opt/hadoop_tmp
 ```
-
-On va maintenant modifier certains fichiers de configuration dans le répertoire `/opt/hadoop/etc/hadoop` : <br>
-Le premier est `core-site.xml`. Modifiez-le pour qu'il ressemble à ce qui suit :
+Pour que le système de fichiers distribués Hadoop (HDFS) soit opérationnel, nous devons modifier certains fichiers de configuration. Tous ces fichiers se trouvent dans `/opt/hadoop/etc/hadoop` <br>
+Le premier est `core-site.xml`, ce dernier permet d'indiquer l'host et le port du système de fichier HDFS. Modifiez-le pour qu'il ressemble à ce qui suit :
 ```
 <configuration>
   <property>
@@ -218,7 +217,7 @@ Le premier est `core-site.xml`. Modifiez-le pour qu'il ressemble à ce qui suit 
   </property>
 </configuration>
 ```
-Le suivant est `hdfs-site.xml`, qui devrait ressembler :
+Le suivant est `hdfs-site.xml` qui configure où le NameNode va stocker l'historique des transactions et où les DataNode vont stocker leurs blocks. C'est également ici où le coefficient de réplication est configuré. Ce dernier devrait ressembler à :
 ```
 <configuration>
   <property>
@@ -231,11 +230,11 @@ Le suivant est `hdfs-site.xml`, qui devrait ressembler :
   </property>
   <property>
     <name>dfs.replication</name>
-    <value>5</value>
+    <value>3</value>
   </property>
 </configuration> 
 ```
-La valeur 5 correspond aux nombres de réplications voulues. Ici, nous auront 5 slaves, c'est pour cela que nous indiquons 5. 
+La valeur 3 correspond aux nombres de réplications voulues. 
 
 Le fichier suivant est `mapred-site.xml`, qui devrait ressembler à celui-ci :
 ```
