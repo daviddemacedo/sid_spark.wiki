@@ -7,7 +7,7 @@ https://www.data.gouv.fr/fr/datasets/base-de-donnees-accidents-corporels-de-la-c
 Pour chaque accident corporel (soit un accident survenu sur une voie ouverte à la circulation publique, impliquant au moins un véhicule et ayant fait au moins une victime ayant nécessité des soins), des saisies d’information décrivant l’accident sont effectuées par l’unité des forces de l’ordre (police, gendarmerie, etc.) qui est intervenue sur le lieu de l’accident.
 <br><br>
 ## Organisation des données.<br>
-Les bases données sont disponibles par années et sont composés de 4 fichiers au format .csv : <br>
+Les bases données sont disponibles par années et sont composées de 4 fichiers au format .csv : <br>
 Caractéristiques (Numéro accident, date, heure, département, commune, …) <br>
 Lieux (Catégorie route, voie, régime de circulation, infrastructure, largeur chaussée, …) <br>
 Véhicules (Catégorie véhicule, identifiant, sens de circulation, point de choc, obstacle heurté, …) <br>
