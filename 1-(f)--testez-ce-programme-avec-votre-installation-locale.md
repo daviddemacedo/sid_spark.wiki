@@ -105,6 +105,69 @@ Par exemple final.show(30) nous donnerait en sortie les 3O villes avec le plus d
 only showing top 30 rows
 ```
 
-On pourrait également écrire d'un fichier le contenu de la variable final via la commande `write.csv("/tmp/myresults.csv")`
+On pourrait également écrire dans un fichier le contenu de la variable final via la commande `final.write.csv("/tmp/myresults.csv")`
+
+On se retrouve avec plusieurs fichier dans le répertoire myresults.csv: 
+```
+-rw-r--r--   1 daviddemacedo  staff   2424 29 avr 15:28 part-00000-faa8b358-20b3-4fab-8226-33f2d7d1b8d9-c000.csv
+-rw-r--r--   1 daviddemacedo  staff   2279 29 avr 15:28 part-00001-faa8b358-20b3-4fab-8226-33f2d7d1b8d9-c000.csv
+-rw-r--r--   1 daviddemacedo  staff   2251 29 avr 15:28 part-00002-faa8b358-20b3-4fab-8226-33f2d7d1b8d9-c000.csv
+-rw-r--r--   1 daviddemacedo  staff   2273 29 avr 15:28 part-00003-faa8b358-20b3-4fab-8226-33f2d7d1b8d9-c000.csv
+-rw-r--r--   1 daviddemacedo  staff   2453 29 avr 15:28 part-00004-faa8b358-20b3-4fab-8226-33f2d7d1b8d9-c000.csv
+-rw-r--r--   1 daviddemacedo  staff   2420 29 avr 15:28 part-00005-faa8b358-20b3-4fab-8226-33f2d7d1b8d9-c000.csv
+-rw-r--r--   1 daviddemacedo  staff   2620 29 avr 15:28 part-00006-faa8b358-20b3-4fab-8226-33f2d7d1b8d9-c000.csv
+-rw-r--r--   1 daviddemacedo  staff   2118 29 avr 15:28 part-00007-faa8b358-20b3-4fab-8226-33f2d7d1b8d9-c000.csv
+...
+```
+La commande `cat part-000* > result.csv` permet de tout regrouper dans le fichier result.csv:
+```
+75016,PARIS-16E-ARRONDISSEMENT,7584
+75116,PARIS-16E-ARRONDISSEMENT,7584
+97410,SAINT-PIERRE,7428
+17000,LA ROCHELLE,6525
+75012,PARIS-12E-ARRONDISSEMENT,6424
+31500,TOULOUSE,6323
+31100,TOULOUSE,6323
+31400,TOULOUSE,6323
+31300,TOULOUSE,6323
+31200,TOULOUSE,6323
+31000,TOULOUSE,6323
+42100,SAINT-ETIENNE,6123
+97400,SAINT-DENIS,5964
+30900,NIMES,5906
+75017,PARIS-17E-ARRONDISSEMENT,5606
+75013,PARIS-13E-ARRONDISSEMENT,5136
+97490,SAINT-DENIS,4970
+75018,PARIS-18E-ARRONDISSEMENT,4966
+75008,PARIS-8E-ARRONDISSEMENT,4798
+75020,PARIS-20E-ARRONDISSEMENT,4756
+75015,PARIS-15E-ARRONDISSEMENT,4592
+75019,PARIS-19E-ARRONDISSEMENT,4516
+34000,MONTPELLIER,4461
+34090,MONTPELLIER,4461
+34080,MONTPELLIER,4461
+34070,MONTPELLIER,4461
+75011,PARIS-11E-ARRONDISSEMENT,4243
+35000,RENNES,4200
+35200,RENNES,4200
+35700,RENNES,4200
+75014,PARIS-14E-ARRONDISSEMENT,4065
+67000,STRASBOURG,4054
+67200,STRASBOURG,4054
+67100,STRASBOURG,4054
+76610,LE HAVRE,3796
+49400,SAUMUR,3695
+75010,PARIS-10E-ARRONDISSEMENT,3276
+37100,TOURS,3274
+37000,TOURS,3274
+37200,TOURS,3274
+11100,NARBONNE,3136
+30000,NIMES,2953
+44300,NANTES,2817
+44200,NANTES,2817
+...
+```
+
+Pour la suite de ce tp, nous n'allons pas écrire en disque les résultats. 
 
 
