@@ -13,4 +13,4 @@ Lieux (Catégorie route, voie, régime de circulation, infrastructure, largeur c
 Véhicules (Catégorie véhicule, identifiant, sens de circulation, point de choc, obstacle heurté, …) <br>
 Usagers ( Catégorie usager, année de naissance, sexe, place dans le véhicule, …) <br>
 
-Un fichier pdf donne un descriptif des informations et des champs disponibles dans ces bases de données <br> (https://www.data.gouv.fr/fr/datasets/r/8d4df329-bbbb-434c-9f1f-596d78ad529f)
+Un fichier pdf donne un descriptif des informations et des champs disponibles dans ces bases de données <br> https://www.data.gouv.fr/fr/datasets/r/8d4df329-bbbb-434c-9f1f-596d78ad529f
