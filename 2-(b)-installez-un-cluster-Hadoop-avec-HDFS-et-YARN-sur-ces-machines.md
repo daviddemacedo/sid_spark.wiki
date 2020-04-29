@@ -236,7 +236,7 @@ Le suivant est `hdfs-site.xml` qui configure où le NameNode va stocker l'histor
 ```
 La valeur 3 correspond aux nombres de réplications voulues. 
 
-Le fichier suivant est `mapred-site.xml`, qui devrait ressembler à celui-ci :
+Le fichier suivant est `mapred-site.xml`, nous allons configurer les paramètres spécifiques à MapReduce tel que les paramètres mémoire, ainsi qu'utiliser YARN comme implémentation de MapReduce. Le fichier devrait ressembler à celui-ci :
 ```
 <configuration>
   <property>
@@ -257,7 +257,7 @@ Le fichier suivant est `mapred-site.xml`, qui devrait ressembler à celui-ci :
   </property>
 </configuration> 
 ```
-et enfin `yarn-site.xml`, qui devrait ressembler à :
+et enfin `yarn-site.xml`. Ce fichier contient les paramètres de configuration relatifs à YARN. Ce denier devrait ressembler à :
 ```
 <configuration>
   <property>
@@ -278,15 +278,15 @@ et enfin `yarn-site.xml`, qui devrait ressembler à :
   </property>
   <property>
     <name>yarn.nodemanager.resource.memory-mb</name>
-    <value>1536</value>
+    <value>3072</value>
   </property>
   <property>
     <name>yarn.scheduler.maximum-allocation-mb</name>
-    <value>1536</value>
+    <value>3072</value>
   </property>
   <property>
     <name>yarn.scheduler.minimum-allocation-mb</name>
-    <value>128</value>
+    <value>256</value>
   </property>
   <property>
     <name>yarn.nodemanager.vmem-check-enabled</name>
@@ -318,6 +318,27 @@ start-dfs.sh && start-yarn.sh
 Nous pouvons tester le cluster en mettant des fichiers dans le HDFS à partir de n'importe quelles instances (en utilisant `hadoop fs -put`) et en nous assurant qu'ils apparaissent sur d'autres instances (en utilisant `hadoop fs -ls`). Vous pouvez également vérifier que le cluster est opérationnel en ouvrant un navigateur web et en naviguant sur http://master:9870. Cette interface web vous donne accès à un explorateur de fichiers ainsi qu'à des informations sur la santé du cluster.
 
 ![hadoop img web](https://github.com/daviddemacedo/sid_spark/blob/master/hadoop.png)
+
+## Explication des paramètres mémoire 
+
+L'allocation de la mémoire peut être délicate sur des instances avec peut de RAM car les valeurs par défaut ne conviennent pas aux instances avec moins de 8 Go de RAM. Nous avons donc essayer de personnaliser les paramètres mémoire pour nos instances qui possèdent 4go de RAM. 
+
+Un job YARN est exécuté avec deux types de ressources :
+
+* Un _Application Master_ (AM) est responsable du suivi de l'application et de la coordination des exécuteurs répartis dans le cluster.
+* Certains exécuteurs créés par l'AM exécutent le job. Pour un job MapReduce, ils exécuteront l'opération de type map ou reduce en parallèle.
+
+Les deux sont exécutés dans des conteneurs sur des nœuds type _worker_. Chaque nœud worker exécute un démon NodeManager qui est responsable de la création des conteneurs sur le nœud. L'ensemble du cluster est géré par un ResourceManager qui planifie l'allocation des conteneurs sur tous les nœuds worker, en fonction des besoins de capacité et de la charge actuelle.
+
+Quatre types d'allocation de ressources doivent être configurés correctement pour que le cluster fonctionne. Ces types sont les suivants :
+1. Quelle quantité de mémoire peut être allouée aux conteneurs YARN sur un seul nœud. Cette limite doit être supérieure à toutes les autres ; sinon, l'allocation des conteneurs sera rejetée et les demandes échoueront. Toutefois, il ne doit pas s'agir de la totalité de la mémoire vive du nœud.
+Cette valeur est configurée dans `yarn-site.xml` avec `yarn.nodemanager.resource.memory-mb`.
+2. La quantité de mémoire qu'un seul conteneur peut consommer et l'allocation minimale de mémoire autorisée. Un conteneur ne sera jamais plus grand que le maximum, sinon l'allocation échouera et sera toujours allouée comme un multiple de la quantité minimale de mémoire vive. Ces valeurs sont configurées dans `yarn-site.xml` avec `yarn.scheduler.maximum-allocation-mb` et `yarn.scheduler.minimum-allocation-mb`. 
+3. La quantité de mémoire qui sera allouée à l'_Application Master_. Il s'agit d'une valeur constante qui doit correspondre à la taille maximale du conteneur. Ceci est configuré dans `mapred-site.xml` avec `yarn.app.mapreduce.am.resource.mb`.
+4. La quantité de mémoire qui sera allouée à chaque opération map ou reduce. Celle-ci doit être inférieure à la taille maximale. Ceci est configuré dans `mapred-site.xml` avec les propriétés `mapreduce.map.memory.mb` et `mapreduce.reduce.memory.mb`.
+
+La relation entre toutes ces propriétés est illustrée dans la figure suivante :
+![](https://github.com/daviddemacedo/sid_spark/blob/master/img/memory.png)
 
 ## Configurer Spark en cluster
 
