@@ -1,6 +1,5 @@
 ## Problématique
 Connaître les 10 communes où se sont déroulés le plus d’accidents sur les dix dernières années.<br>
-![](https://user-images.githubusercontent.com/54117403/80631725-78661d00-8a56-11ea-9dd1-8e105ee0822a.PNG)
 ![](https://user-images.githubusercontent.com/54117403/80631935-cd099800-8a56-11ea-8059-3573ba99ae42.png)
 
 ## Sélection des fichiers de données
