@@ -112,6 +112,22 @@ L'interface web de spark nous montre :
 ![](https://github.com/daviddemacedo/sid_spark/blob/master/img/sparkcluster3.png)
 ![](https://github.com/daviddemacedo/sid_spark/blob/master/img/sparkcluster4.png)
 
+On observe que notre programme met plus de temps à se finaliser en mode cluster qu'en mode local, certaine tâches mettent plus de temps en mode cluster.
+Etant donnée qu'on utilise plus de ressource en mode cluster, on devrait en théorie avoir de meilleur performance en mode cluster. Néanmoins, notre jeux de données n'est pas assez volumineux pour qu'il y ait un intérêt à l'utiliser via une architecture hadoop / spark en cluster. Cette technologie a été crée pour traiter des données très importantes. C'est pour ce type de données très volumineuses qu'un cluster hadoop / spark prend tous son intérêts. 
 
+Par contre, nous avons pu observer qu'on mode cluster, uniquement 2 workers étaient utilisées, alors que potentiellement, spark pourrait en utiliser 6. On a donc 4 instances qui ne font rien, ce qui représente des ressources gâchées.   
+Pour remédier à cela, nous avons éditer le fichier `spark-defaults.conf` et ajouter les paramètres suivants : 
+```
+spark.executor.cores    1
+spark.executor.instances  11
+```
+`spark.executor.cores` indique à spark combien de core utiliser pour les _executor_. Nos instances possèdent 2 core, on indique donc à spark d'utiliser 1 core par _executor_.
+`spark.executor.instances` indique à spark le nombre d'_executor_ à instancier. Ici on indique à spark d'initier 11 _executor_. On aura donc 2 _executor_ par instances  avec 1 core pour chaque _executor_. Une instance n'aura qu'un seule _executor_, car le _driver_ sera initialisé sur cette dernière, des ressources seront donc déjà utilisées. 
+A noter qu'il est possible d'initialiser autant d'_executor_ tant qu'on a de la mémoire disponible. Lorsqu'on arrivera au maximum de mémoire utiliser spécifier dans les paramètres yarn, spark ne pourra plus initialiser des _executor_
+Exécutons notre application avec cette conf pour observer le résultat : 
+![](https://github.com/daviddemacedo/sid_spark/blob/master/img/sparkclusterrep1.png)
+![](https://github.com/daviddemacedo/sid_spark/blob/master/img/sparkclusterrep2.png)
+![](https://github.com/daviddemacedo/sid_spark/blob/master/img/sparkclusterrep3.png)
+![](https://github.com/daviddemacedo/sid_spark/blob/master/img/sparkclusterrep4.png)
 
 
