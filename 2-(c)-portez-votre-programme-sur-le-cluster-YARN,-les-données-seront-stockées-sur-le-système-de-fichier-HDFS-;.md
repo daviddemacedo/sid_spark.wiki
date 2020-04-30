@@ -1,6 +1,6 @@
 Nous avons au préalable récupérer nos jeux de données sur nos instances. 
 
-Afin de protez notre programme sur le cluster yarn, il faut d'abord y insérer notre jeux de données : 
+Afin de porter notre programme sur le cluster yarn, il faut d'abord y insérer notre jeux de données : 
 ```
 hdfs dfs -mkdir /jdd
 hdfs dfs -put 2009_caracteristiques.csv /jdd
