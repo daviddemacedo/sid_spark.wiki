@@ -32,7 +32,7 @@ Your public key has been saved in /home/ubuntu/.ssh/id_rsa.pub.
 ```
 Copié le contenu de votre clé publique dans le fichier authorized_keys: <br>
 `cat id_rsa.pub >> authorized_keys `
-Copié également le contenu de la clé publique sur le fichier authorized_keys de toutes les autres instances. 
+Copier également le contenu de la clé publique sur le fichier authorized_keys de toutes les autres instances. 
 
 Certains packages sont nécessaires en pré requis :
 ```
