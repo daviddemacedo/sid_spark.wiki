@@ -90,7 +90,7 @@ Et enfin, nous indiquons le chemin des jeux de données dans notre cluster hadoo
 Pour exécuter l'application en mode cluster, nous utilisons la commande : <br>
 `spark-submit --master yarn --deploy-mode cluster --py-files hdfs://master:9000/scripts/incidents_corp2.py hdfs://master:9000/scripts/incidents_corp2.py`
 
-On peut voir dans les lois d'exécution de l'application que cette dernière s'est exécutée avec succès : 
+On peut voir dans les logs d'exécution de l'application que cette dernière s'est exécutée avec succès : 
 ```
 2020-04-30 23:08:14,924 INFO yarn.Client: Application report for application_1588085365280_0024 (state: FINISHED)
 2020-04-30 23:08:14,929 INFO yarn.Client: 
