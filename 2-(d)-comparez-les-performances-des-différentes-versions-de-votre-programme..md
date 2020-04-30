@@ -123,11 +123,22 @@ spark.executor.instances  11
 ```
 `spark.executor.cores` indique à spark combien de core utiliser pour les _executor_. Nos instances possèdent 2 core, on indique donc à spark d'utiliser 1 core par _executor_.
 `spark.executor.instances` indique à spark le nombre d'_executor_ à instancier. Ici on indique à spark d'initier 11 _executor_. On aura donc 2 _executor_ par instances  avec 1 core pour chaque _executor_. Une instance n'aura qu'un seule _executor_, car le _driver_ sera initialisé sur cette dernière, des ressources seront donc déjà utilisées. 
-A noter qu'il est possible d'initialiser autant d'_executor_ tant qu'on a de la mémoire disponible. Lorsqu'on arrivera au maximum de mémoire utiliser spécifier dans les paramètres yarn, spark ne pourra plus initialiser des _executor_
+A noter qu'il est possible d'initialiser autant d'_executor_ tant qu'on a de la mémoire disponible. Lorsqu'on arrivera au maximum de mémoire utiliser spécifier dans les paramètres yarn, spark ne pourra plus initialiser des _executor_.
+
 Exécutons notre application avec cette conf pour observer le résultat : 
 ![](https://github.com/daviddemacedo/sid_spark/blob/master/img/sparkclusterrep1.png)
 ![](https://github.com/daviddemacedo/sid_spark/blob/master/img/sparkclusterrep2.png)
 ![](https://github.com/daviddemacedo/sid_spark/blob/master/img/sparkclusterrep3.png)
 ![](https://github.com/daviddemacedo/sid_spark/blob/master/img/sparkclusterrep4.png)
 
+On remarque qu'il a fallu encore plus de temps pour traiter notre application: **1,8 min** contre **1,1 min** avec la configuration précédente. 
+Néanmoins, on observe que l'ensemble de nos instances ont étés utilisées. 2 _executor_ ont étés réparties sur chaque instances comme prévues (et 1 `executor` pour l'instance qui porte le driver). Par contre, la plupart des tâches ont étés exécutés uniquement par 2 executor. Il n'y a donc pas vraiment de valeur ajouté à répartir les différentes tâches de notre programmes au sein des différents worker. 
 
+
+Afin de tester la résilience de notre cluster, nos avons également fait un test de panne d'un worker pendant l'exécution de notre application : 
+![](https://github.com/daviddemacedo/sid_spark/blob/master/img/sparkfailover1.png)
+![](https://github.com/daviddemacedo/sid_spark/blob/master/img/sparkfailover2.png)
+![](https://github.com/daviddemacedo/sid_spark/blob/master/img/sparkfailover3.png)
+
+Nous avons pu observer que le cluster s'est rendue compte qu'un _executor_ ne répondait plus. Il a donc recommencer le traitement de notre programme en initialisant 2 nouveaux _executor_. 
+Avec ce test, nous avons pu constater que notre cluster étant tolérant à la panne d'un noeud. 
