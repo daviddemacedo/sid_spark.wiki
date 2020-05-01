@@ -345,7 +345,7 @@ Nous pouvons tester le cluster en mettant des fichiers dans le HDFS à partir de
 
 ## Explication des paramètres mémoire 
 
-L'allocation de la mémoire peut être délicate sur des instances avec peut de RAM car les valeurs par défaut ne conviennent pas aux instances avec moins de 8 Go de RAM. Nous avons donc essayé de personnaliser les paramètres mémoire pour nos instances qui possèdent 4go de RAM. 
+L'allocation de la mémoire peut être délicate sur des instances avec peu de RAM car les valeurs par défaut ne conviennent pas aux instances avec moins de 8 Go de RAM. Nous avons donc essayé de personnaliser les paramètres mémoire pour nos instances qui possèdent 4go de RAM. 
 
 Un job YARN est exécuté avec deux types de ressources :
 
