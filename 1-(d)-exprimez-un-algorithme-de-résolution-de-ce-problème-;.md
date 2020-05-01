@@ -1,2 +1,2 @@
 ## Traitement données fichiers « CaractéristiquesXX.csv »
-![](https://user-images.githubusercontent.com/54117403/80799780-0a316f80-8ba8-11ea-8791-e413b3201c16.PNG)
+![](https://user-images.githubusercontent.com/54117403/80800147-0f42ee80-8ba9-11ea-967c-56c6e1ad9a9e.PNG)
