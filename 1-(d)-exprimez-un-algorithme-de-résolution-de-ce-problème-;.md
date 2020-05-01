@@ -7,7 +7,7 @@ Au final les données devront être assemblées.
 <br>
 
 ## Traitement données fichiers « CaractéristiquesXX.csv »
-Notre jeux de données sont les fichiers "Caractéristiques[année].csv du Ministère de l'Intérieur. Le fichier de l’année 2009 est dans un format qui diffère des autres fichiers, il faudra l’adapter avant de l’assembler aux autres Caractéristiques.csv.
+Notre jeu de données sont les fichiers "Caractéristiques[année].csv du Ministère de l'Intérieur. Le fichier de l’année 2009 est dans un format qui diffère des autres fichiers, il faudra l’adapter avant de l’assembler aux autres Caractéristiques.csv.
 
 Nous devons ensuite sélectionner les champs année (an), commune  (com) et département (dep) en rapport avec notre problématique.
 
