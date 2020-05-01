@@ -1,7 +1,7 @@
 Nous avons deux « chaînes » de fichiers de données à exprimer : <br>
 <ol>
-<li>Chaîne de<strong> traitement des fichiers accidents Caractéristiques.csv »</strong></li>
-<li>Chaîne de<strong> traitement du fichier</strong> INSEE des références de communes</li>
+<li>Chaîne de<strong> traitement des fichiers accidents Caractéristiques.csv du Ministère de l'Intérieur </strong></li>
+<li>Chaîne de<strong> traitement du fichier INSEE</strong> des références de communes</li>
 </ol>
 Au final les données devront être assemblées.
 <br>
