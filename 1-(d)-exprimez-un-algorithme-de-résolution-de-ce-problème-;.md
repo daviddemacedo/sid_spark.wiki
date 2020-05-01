@@ -1,7 +1,6 @@
 Nous avons deux « chaînes » de jeux de fichiers de données à exprimer : <br>
 <ol>
-<li><strong>Caractéristiques</strong> (Numéro accident, date, heure, département, commune, …) </li><br>
-<li>Chaîne de<strong> traitement des fichiers accidents « Caractéristiques XX.csv »</strong></li><br>
+<li>Chaîne de<strong> traitement des fichiers accidents « Caractéristiques XX.csv »</strong></li>
 <li>Chaîne de<strong> traitement du fichier</strong> INSEE des références de communes</li><br>
 </ol>
 <br>
