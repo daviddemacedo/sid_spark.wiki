@@ -14,4 +14,4 @@ Nous devons ensuite sélectionner les champs année (an), commune  (com) et dép
 ![](https://user-images.githubusercontent.com/54117403/80800147-0f42ee80-8ba9-11ea-967c-56c6e1ad9a9e.PNG)
 <br>
 ## Traitement données fichier INSEE
-![](https://user-images.githubusercontent.com/54117403/80802168-df96e500-8bae-11ea-8c58-a5a65aff48d2.PNG)
+![](https://user-images.githubusercontent.com/54117403/80802354-58963c80-8baf-11ea-85b7-247a7449daf8.PNG)
