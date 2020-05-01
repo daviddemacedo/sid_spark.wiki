@@ -33,7 +33,7 @@ Nous obtenons bien le résultat voulu :
 ```
 Et via l'interface web de spark, on peut voir différentes informations intéressantes: <br>
 ![](https://github.com/daviddemacedo/sid_spark/blob/master/img/spark1.png)
-On peut observer que l'application a mit 58s pour s'exécuter. 
+Nous pouvons observer que l'application a mis 58s pour s'exécuter. 
 En cliquant sur les différents onglets, on obtient le détaille de l'exécution des différentes tâches de notre programme : <br>
 ![](https://github.com/daviddemacedo/sid_spark/blob/master/img/spark2.png)
 ![](https://github.com/daviddemacedo/sid_spark/blob/master/img/spark3.png)
@@ -62,7 +62,7 @@ df = spark.read.csv("hdfs://master:9000/jdd/caracteristiques*.csv", header = "tr
 #On importe le fichier caracteristiques2009 dans un dataframe différent car il a un header différent
 df2009 = spark.read.csv("hdfs://master:9000/jdd/2009_caracteristiques.csv", header = "true", inferSchema= True, encoding = "ISO-8859-1", sep = '\t')
 
-# On assemble les 2 dataframes
+#On assemble les 2 dataframes
 dfs = [df, df2009]
 df_complete = reduce(DataFrame.unionAll, dfs)
 
@@ -81,7 +81,7 @@ df2=df1.select("*", concat(col("dep1"),lit(""),col("com")).alias("code_isee"))
 #On crée une DF à partir des DF df2 & com1 
 dfcom = df2.join(com1, df2.code_isee == com1.INSEE_COM, 'inner')
 
-# On groupe les données selon la problématique
+#On groupe les données selon la problématique
 final = dfcom.groupBy("Code_postal", "NOM_COM").count().sort("count",ascending=False)
 final.show()
 ```
