@@ -4,7 +4,7 @@ Afin d'effectuer la comparaison de notre programme en mode local contre le mode 
 Pour cela, nous allons lancer la commande suivante : <br>
 `spark-submit --master yarn --deploy-mode client --py-files hdfs://master:9000/scripts/incidents_corp.py hdfs://master:9000/scripts/incidents_corp.py`
 
-On obtiens bien le résultat voulu : 
+Nous obtenons bien le résultat voulu : 
 ```
 +-----------+--------------------+-----+
 |Code_postal|             NOM_COM|count|
