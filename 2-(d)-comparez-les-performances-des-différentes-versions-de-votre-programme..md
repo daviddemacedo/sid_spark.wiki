@@ -1,7 +1,4 @@
 ## Exécution du programme en stand-alone
-### TEst3
-# Test1
-
 Afin d'effectuer la comparaison de notre programme en mode local contre le mode cluster, nous allons dans un premier temps lancer notre script en local sur une des machines du cluster (en effet, il ne nous paraît pas très adéquate de comparer les performances entre le lancement de notre application sur nos pc personnels et le cluster via les instances fournis par l'université. Nos machines personnelles sont bien plus puissantes et l'environnement est totalement différent). 
 
 Pour cela, nous allons lancer la commande suivante : <br>
@@ -42,7 +39,7 @@ En cliquant sur les différents onglets, on obtient le détaille de l'exécution
 ![](https://github.com/daviddemacedo/sid_spark/blob/master/img/spark3.png)
 ![](https://github.com/daviddemacedo/sid_spark/blob/master/img/spark4.png)
 
-## Exécution du programme en cluster
+## Exécution du programme en cluster (default)
 
 Nous allons maintenant exécuter notre application en mode cluster. Pour faire fonctionner notre script sur notre cluster yarn, il est nécessaire au préalable d'effectuer quelques changement à ce dernier: 
 ```
@@ -120,7 +117,8 @@ L'interface web de spark nous montre :
 On observe que notre programme met plus de temps à se finaliser en mode cluster qu'en mode local, certaine tâches mettent plus de temps en mode cluster.
 Etant donnée qu'on utilise plus de ressources en mode cluster, on devrait en théorie avoir de meilleures performances en mode cluster. Néanmoins, notre jeux de données n'est pas assez volumineux pour qu'il y ait un intérêt à l'utiliser via une architecture hadoop / spark en cluster. Cette technologie a été crée pour traiter des données très importantes. C'est pour ce type de données très volumineuses qu'un cluster hadoop / spark prend tout son intérêt. 
 
-Par contre, nous avons pu observer qu'en mode cluster, uniquement 2 workers étaient utilisés, alors que potentiellement, spark pourrait en utiliser 6. On a donc 4 instances qui ne font rien, ce qui représente des ressources gâchées.   
+## Exécution du programme en cluster (paramétrée)
+Nous avons pu observer qu'en mode cluster uniquement 2 workers étaient utilisés, alors que potentiellement, spark pourrait en utiliser 6. On a donc 4 instances qui ne font rien, ce qui représente des ressources gâchées.   
 Pour remédier à cela, nous avons éditer le fichier `spark-defaults.conf` et ajouter les paramètres suivants : 
 ```
 spark.executor.cores    1
