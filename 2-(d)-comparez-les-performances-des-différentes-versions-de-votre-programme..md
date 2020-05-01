@@ -1,3 +1,7 @@
+## Exécution du programme en stand-alone
+### TEst3
+# Test1
+
 Afin d'effectuer la comparaison de notre programme en mode local contre le mode cluster, nous allons dans un premier temps lancer notre script en local sur une des machines du cluster (en effet, il ne nous paraît pas très adéquate de comparer les performances entre le lancement de notre application sur nos pc personnels et le cluster via les instances fournis par l'université. Nos machines personnelles sont bien plus puissantes et l'environnement est totalement différent). 
 
 Pour cela, nous allons lancer la commande suivante : <br>
@@ -38,6 +42,7 @@ En cliquant sur les différents onglets, on obtient le détaille de l'exécution
 ![](https://github.com/daviddemacedo/sid_spark/blob/master/img/spark3.png)
 ![](https://github.com/daviddemacedo/sid_spark/blob/master/img/spark4.png)
 
+## Exécution du programme en cluster
 
 Nous allons maintenant exécuter notre application en mode cluster. Pour faire fonctionner notre script sur notre cluster yarn, il est nécessaire au préalable d'effectuer quelques changement à ce dernier: 
 ```
