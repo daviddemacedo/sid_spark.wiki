@@ -1,2 +1,9 @@
+Nous avons deux « chaînes » de jeux de fichiers de données à exprimer : <br>
+Chaîne de traitement des fichiers accidents « Caractéristiques XX.csv » <br>
+Chaîne de traitement du fichier INSEE des références de communes <br>
+<br>
+Au final les données devront être assemblées.
+<br>
+
 ## Traitement données fichiers « CaractéristiquesXX.csv »
 ![](https://user-images.githubusercontent.com/54117403/80800147-0f42ee80-8ba9-11ea-967c-56c6e1ad9a9e.PNG)
