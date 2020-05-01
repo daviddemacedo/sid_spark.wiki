@@ -1,4 +1,4 @@
-Afin d'effectuer la comparaison de notre programme en mode local contre le mode cluster, nous allons dans un premier temps, lancer notre script en local sur une des machines du cluster (en effet, il nous paraît pas très adéquate de comparer les performances entre le lancement de notre application sur nos pc personnel et le cluster via les instances fournis par l'université. Nos machines personnelles sont bien plus puissantes et l'environnement est totalement différent). 
+Afin d'effectuer la comparaison de notre programme en mode local contre le mode cluster, nous allons dans un premier temps lancer notre script en local sur une des machines du cluster (en effet, il ne nous paraît pas très adéquate de comparer les performances entre le lancement de notre application sur nos pc personnels et le cluster via les instances fournis par l'université. Nos machines personnelles sont bien plus puissantes et l'environnement est totalement différent). 
 
 Pour cela, nous allons lancer la commande suivante : <br>
 `spark-submit --master yarn --deploy-mode client --py-files hdfs://master:9000/scripts/incidents_corp.py hdfs://master:9000/scripts/incidents_corp.py`
@@ -67,7 +67,7 @@ df_complete = reduce(DataFrame.unionAll, dfs)
 # On importe le fichier code-postal-code-insee-2015.csv dans la dataframe com
 com = spark.read.csv("hdfs://master:9000/jdd/code-postal-code-insee-2015.csv", header = "true", inferSchema= True, encoding = "ISO-8859-1", sep = ";")
 
-# On crée des nouvelles dataframes avec les champs qui nous intéresse
+# On créé des nouvelles dataframes avec les champs qui nous intéresse
 com1 = com.select("INSEE_COM", "Code_postal", "NOM_COM")
 df1 = df_complete.select("an", "com", "dep")
 
@@ -113,9 +113,9 @@ L'interface web de spark nous montre :
 ![](https://github.com/daviddemacedo/sid_spark/blob/master/img/sparkcluster4.png)
 
 On observe que notre programme met plus de temps à se finaliser en mode cluster qu'en mode local, certaine tâches mettent plus de temps en mode cluster.
-Etant donnée qu'on utilise plus de ressource en mode cluster, on devrait en théorie avoir de meilleur performance en mode cluster. Néanmoins, notre jeux de données n'est pas assez volumineux pour qu'il y ait un intérêt à l'utiliser via une architecture hadoop / spark en cluster. Cette technologie a été crée pour traiter des données très importantes. C'est pour ce type de données très volumineuses qu'un cluster hadoop / spark prend tous son intérêts. 
+Etant donnée qu'on utilise plus de ressources en mode cluster, on devrait en théorie avoir de meilleures performances en mode cluster. Néanmoins, notre jeux de données n'est pas assez volumineux pour qu'il y ait un intérêt à l'utiliser via une architecture hadoop / spark en cluster. Cette technologie a été crée pour traiter des données très importantes. C'est pour ce type de données très volumineuses qu'un cluster hadoop / spark prend tout son intérêt. 
 
-Par contre, nous avons pu observer qu'on mode cluster, uniquement 2 workers étaient utilisées, alors que potentiellement, spark pourrait en utiliser 6. On a donc 4 instances qui ne font rien, ce qui représente des ressources gâchées.   
+Par contre, nous avons pu observer qu'en mode cluster, uniquement 2 workers étaient utilisés, alors que potentiellement, spark pourrait en utiliser 6. On a donc 4 instances qui ne font rien, ce qui représente des ressources gâchées.   
 Pour remédier à cela, nous avons éditer le fichier `spark-defaults.conf` et ajouter les paramètres suivants : 
 ```
 spark.executor.cores    1
@@ -132,7 +132,7 @@ Exécutons notre application avec cette conf pour observer le résultat :
 ![](https://github.com/daviddemacedo/sid_spark/blob/master/img/sparkclusterrep4.png)
 
 On remarque qu'il a fallu encore plus de temps pour traiter notre application: **1,8 min** contre **1,1 min** avec la configuration précédente. 
-Néanmoins, on observe que l'ensemble de nos instances ont étés utilisées. 2 _executor_ ont étés réparties sur chaque instances comme prévues (et 1 `executor` pour l'instance qui porte le driver). Par contre, la plupart des tâches ont étés exécutés uniquement par 2 executor. Il n'y a donc pas vraiment de valeur ajouté à répartir les différentes tâches de notre programmes au sein des différents worker. 
+Néanmoins, on observe que l'ensemble de nos instances ont été utilisées. 2 _executor_ ont étés réparties sur chaque instances comme prévus (et 1 `executor` pour l'instance qui porte le driver). Par contre, la plupart des tâches ont été exécutées uniquement par 2 executor. Il n'y a donc pas vraiment de valeur ajouté à répartir les différentes tâches de notre programmes au sein des différents worker. 
 
 
 Afin de tester la résilience de notre cluster, nos avons également fait un test de panne d'un worker pendant l'exécution de notre application : 
@@ -140,5 +140,5 @@ Afin de tester la résilience de notre cluster, nos avons également fait un tes
 ![](https://github.com/daviddemacedo/sid_spark/blob/master/img/sparkfailover2.png)
 ![](https://github.com/daviddemacedo/sid_spark/blob/master/img/sparkfailover3.png)
 
-Nous avons pu observer que le cluster s'est rendue compte qu'un _executor_ ne répondait plus. Il a donc recommencer le traitement de notre programme en initialisant 2 nouveaux _executor_. 
+Nous avons pu observer que le cluster s'est rendu compte qu'un _executor_ ne répondait plus. Il a donc recommencer le traitement de notre programme en initialisant 2 nouveaux _executor_. 
 Avec ce test, nous avons pu constater que notre cluster était tolérant à la panne d'un noeud. 
