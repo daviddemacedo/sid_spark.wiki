@@ -377,11 +377,11 @@ cd $SPARK_HOME/conf
 sudo mv spark-defaults.conf.template spark-defaults.conf
 ```
 Beaucoup de paramètres peuvent être personnalisés dans ce fichier, notamment ceux relatif à la mémoire allouée aux conteneurs spark. En effet, ces derniers pour fonctionner dans des conteneurs YARN peut échouer si l'allocation de la mémoire n'est pas configurée correctement. <br>
-Si la mémoire demandée est supérieure au maximum autorisé, YARN refusera la création du conteneur, et notre application Spark ne démarrera pas. Il est donc nécessaire au prenable de s'assurer que la valeur de `yarn.scheduler.maximum-allocation-mb` dans `$HADOOP_CONF_DIR/yarn-site.xml` (ce paramètre correspond à la valeur maximale autorisée en MB pour un seul conteneur) est supérieur à l'allocation mémoire configurée pour spark. 
+Si la mémoire demandée est supérieure au maximum autorisé, YARN refusera la création du conteneur et notre application Spark ne démarrera pas. Il est donc nécessaire au préable de s'assurer que la valeur de `yarn.scheduler.maximum-allocation-mb` dans `$HADOOP_CONF_DIR/yarn-site.xml` (ce paramètre correspond à la valeur maximale autorisée en MB pour un seul conteneur) est supérieure à l'allocation mémoire configurée pour spark. 
 
-Nous avons observé qu'en laissant les paramètres par défaut, la mémoire allouée pour spark ne dépassait pas les 3gb configurée pour YARN. Dans un premier temps, nous ne personnalisons pas ces paramètres, on y reviendra plus tard dans le TP. 
+Nous avons observé qu'en laissant les paramètres par défaut la mémoire allouée pour spark ne dépassait pas les 3gb configurée pour YARN. Dans un premier temps, nous ne personnalisons pas ces paramètres, nous y reviendrons plus tard dans le TP. 
 
-Lors d'un lancement d'un job, spark démarre une interface web sur le port 4040 afin de suivre l'évolution de l'application. Cette interface web est stoppé à la fin du job spark. 
+Lors d'un lancement d'un job, spark démarre une interface web sur le port 4040 afin de suivre l'évolution de l'application. Cette interface web est stoppée à la fin du job spark. 
 Afin d'activer en permanence cette interface, nous allons activer le service _history server_ de spark. 
 Pour cela, dans le fichier `spark-defaults.conf`, nous allons ajouter les paramètres suivants : 
 ```
@@ -390,9 +390,9 @@ spark.eventLog.dir               hdfs://master:9000/logs/
 spark.history.fs.logDirectory    hdfs://master:9000/logs/
 ```
 Et enfin démarrer le script : `start-history-server.sh` présent dans `/opt/spark/sbin`.
-Cela crée une interface web à l'adresse `http://<server-url>:18080` par défaut, qui histoires les différents lancement d'application spark. 
+Cela crée une interface web à l'adresse `http://<server-url>:18080` par défaut, qui historisent les différents lancements d'application spark. 
 
-Enfin pour que ces changement prennent effet, il faut redémarrer le cluster, pour cela : 
+Enfin pour que ces changement prennent effet il faut redémarrer le cluster : 
 ```
 stop-dfs.sh && stop-yarn.sh
 
