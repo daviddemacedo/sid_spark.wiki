@@ -22,4 +22,8 @@ Le fichier de l’Institut National de la Statistique et des Etudes Economiques 
 ![](https://user-images.githubusercontent.com/54117403/80802354-58963c80-8baf-11ea-85b7-247a7449daf8.PNG)
 
 ## Assemblage final
+Avant d’assembler les données nous devons effectuer une adaptation du format du champ « dep » dont les numéros de départements de métropole apparaissent sur 3 chiffres avec un zéro à la fin. CE dernier chiffre doit être supprimé (Ex Pour Paris 750 qui doit être transformé en 75).<br>
+Nous effectuerons ensuite une jointure avec comme référence commune le numéro INSEE de commune.<br>
+Et enfin le comptage des lignes avec le même numéro de commune.<br>
+
 ![](https://user-images.githubusercontent.com/54117403/80803867-cfcdcf80-8bb3-11ea-867a-a79e69afe6cb.PNG)
