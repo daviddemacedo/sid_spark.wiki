@@ -1,4 +1,4 @@
-Nous avons au préalable récupérer nos jeux de données sur nos instances. 
+Nous avons au préalable récupéré nos jeux de données sur nos instances. 
 
 Afin de porter notre programme sur le cluster yarn, il faut d'abord y insérer notre jeux de données : 
 ```
@@ -22,7 +22,7 @@ Found 12 items
 -rw-r--r--   1 ubuntu supergroup  116056748 2020-04-23 11:04 /jdd/code-postal-code-insee-2015.csv
 ```
 
-Nous avons fait de mêmes avec notre script Python, et enfin nous avons également crée un répertoire logs afin que les logs d'éxécutions de spark y soient présents:
+Nous avons fait de même avec notre script Python, et enfin nous avons également crée un répertoire logs afin que les logs d'éxécutions de spark y soient présents:
 ```
 ubuntu@master:/opt/hadoop_tmp/hdfs$ hdfs dfs -ls /
 Found 5 items
@@ -33,7 +33,7 @@ drwxr-xr-x   - ubuntu supergroup          0 2020-04-24 00:13 /scripts
 drwxr-xr-x   - ubuntu supergroup          0 2020-04-18 23:56 /user
 ```
 
-Il est également possible de visualiser le cluster hadoop via une interface web, utilisant l'ip du master port 9870, `http://172.28.100.136:9870` : 
+Il est également possible de visualiser le cluster hadoop via une interface web, ceci en utilisant l'ip du master port 9870, `http://172.28.100.136:9870` : 
 ![](https://github.com/daviddemacedo/sid_spark/blob/master/img/hdfs.png)
 ![](https://github.com/daviddemacedo/sid_spark/blob/master/img/hdfs1.png)
 ![](https://github.com/daviddemacedo/sid_spark/blob/master/img/hdfs2.png)
