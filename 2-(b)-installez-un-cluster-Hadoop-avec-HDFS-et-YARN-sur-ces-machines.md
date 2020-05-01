@@ -3,7 +3,7 @@ Toutes les actions sont à répéter sur chaque instance.
 
 ## Préparation des Instances
 
-Au préalable, il est nécessaire d'effectuer des actions sur les instances afin que ces dernières puissent fonctionner en mode cluster et puissent communiquer entres elles. 
+Au préalable, il est nécessaire d'effectuer des actions sur les instances afin que ces dernières puissent fonctionner en mode cluster et puissent communiquer entre elles. 
 
 Editer le fichier `/etc/hosts` et insérer l'ip de l'instance (172.28.100.xx / xx correspond à l'ip de la machine correspondante) et son nom d'host. Egalement y insérer les ips et nom d'host des autres instances. A la fin, le fichier devrait ressembler à cela : 
 ```
