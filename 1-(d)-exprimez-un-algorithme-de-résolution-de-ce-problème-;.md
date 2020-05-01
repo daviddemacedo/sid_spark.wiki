@@ -20,3 +20,6 @@ Le fichier de l’Institut National de la Statistique et des Etudes Economiques 
 <strong>NOM_COM</strong> : Le nom de la commune<br>
 
 ![](https://user-images.githubusercontent.com/54117403/80802354-58963c80-8baf-11ea-85b7-247a7449daf8.PNG)
+
+## Assemblage final
+![](https://user-images.githubusercontent.com/54117403/80803867-cfcdcf80-8bb3-11ea-867a-a79e69afe6cb.PNG)
