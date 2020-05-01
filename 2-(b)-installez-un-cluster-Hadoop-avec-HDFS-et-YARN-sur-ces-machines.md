@@ -5,7 +5,7 @@ Toutes les actions sont à répéter sur chaque instance.
 
 Au préalable, il est nécessaire d'effectuer des actions sur les instances afin que ces dernières puissent fonctionner en mode cluster et puissent communiquer entres elles. 
 
-Editer le fichier `/etc/hosts` et insérer l'ip de l'instance et son nom d'host. Egalement y insérer les ips et nom d'host des autres instances. A la fin, le fichier devrait ressembler à cela : 
+Editer le fichier `/etc/hosts` et insérer l'ip de l'instance (172.28.100.xx / xx correspond à l'ip de la machine correspondante) et son nom d'host. Egalement y insérer les ips et nom d'host des autres instances. A la fin, le fichier devrait ressembler à cela : 
 ```
 ubuntu@master:~$ cat /etc/hosts
 127.0.0.1 localhost
@@ -17,7 +17,6 @@ ubuntu@master:~$ cat /etc/hosts
 172.28.100.75 slave1
 172.28.100.136 master
 ``` 
-xx correspond à l'ip de la machine correspondantes. 
 
 Il est également nécessaire que les machines puissent se connecter entre elles. Pour que la connexion se fasse de manière sécurisée et que le mot de passe ne soit pas demandé, nous allons faire des connexions via clés ssh. 
 Dans un premier temps, il est nécessaire de générer des clés: <br>
