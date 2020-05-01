@@ -134,10 +134,10 @@ Exécutons notre application avec cette conf pour observer le résultat :
 ![](https://github.com/daviddemacedo/sid_spark/blob/master/img/sparkclusterrep3.png)
 ![](https://github.com/daviddemacedo/sid_spark/blob/master/img/sparkclusterrep4.png)
 
-On remarque qu'il a fallu encore plus de temps pour traiter notre application: **1,8 min** contre **1,1 min** avec la configuration précédente. 
+Nous remarquons qu'il a fallu encore plus de temps pour traiter notre application: **1,8 min** contre **1,1 min** avec la configuration précédente. 
 Néanmoins, on observe que l'ensemble de nos instances ont été utilisées. 2 _executor_ ont étés réparties sur chaque instances comme prévus (et 1 `executor` pour l'instance qui porte le driver). Par contre, la plupart des tâches ont été exécutées uniquement par 2 executor. Il n'y a donc pas vraiment de valeur ajouté à répartir les différentes tâches de notre programmes au sein des différents worker. 
 
-
+## Test de résilience du cluster
 Afin de tester la résilience de notre cluster, nos avons également fait un test de panne d'un worker pendant l'exécution de notre application : 
 ![](https://github.com/daviddemacedo/sid_spark/blob/master/img/sparkfailover1.png)
 ![](https://github.com/daviddemacedo/sid_spark/blob/master/img/sparkfailover2.png)
