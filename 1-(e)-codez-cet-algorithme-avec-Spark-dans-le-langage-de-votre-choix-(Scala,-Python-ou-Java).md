@@ -1,5 +1,5 @@
 Nous avons choisit de coder en language Python. 
-Python étant de plus en plus présent dans nos environnement de travail, il nous a paru intéressant par conséquent de commencer à apprendre ce langage via ce TP. 
+Python étant de plus en plus présent dans nos environnements de travail, il nous est paru intéressant de commencer à apprendre ce langage via ce TP. 
 
 Le code afin de résoudre la problématique est le suivant : 
 ```
